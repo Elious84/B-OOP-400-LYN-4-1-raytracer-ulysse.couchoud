@@ -1,0 +1,25 @@
+/*
+** EPITECH PROJECT, 2025
+** Untitled (Workspace)
+** File description:
+** Point3D
+*/
+
+#pragma once
+#include "Include.hpp"
+#include "Vector3D.hpp"
+
+namespace math {
+    class Point3D {
+        public:
+            Point3D(double x = 0, double y = 0, double z = 0);
+            ~Point3D();
+            Point3D operator+(const math::Vector3D &vector);
+            Point3D operator+=(const math::Vector3D &vector);
+            double x;
+            double y;
+            double z;
+        protected:
+        private:
+    };    
+}

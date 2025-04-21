@@ -1,0 +1,29 @@
+/*
+** EPITECH PROJECT, 2025
+** Untitled (Workspace)
+** File description:
+** Point3D
+*/
+
+#include "Point3D.hpp"
+
+math::Point3D::Point3D(double x, double y, double z)
+{
+    this->x = x;
+    this->y = y;
+    this->z = z;
+}
+
+math::Point3D::~Point3D()
+{
+}
+
+math::Point3D math::Point3D::operator+(const math::Vector3D &vector)
+{
+    return math::Point3D(this->x + vector.x, this->y + vector.y, this->z + vector.z);
+}
+
+math::Point3D math::Point3D::operator+=(const math::Vector3D &vector)
+{
+    return math::Point3D(this->x += vector.x, this->y += vector.y, this->z += vector.z);
+}

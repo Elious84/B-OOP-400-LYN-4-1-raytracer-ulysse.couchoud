@@ -28,10 +28,10 @@ int main(int argc, char **argv)
     math::Vector3D vector2(1, 2, 3);
 
     math::Vector3D vector_result(9, 9, 3);
-    vector_result += vector2;
 
     std::cout << vector_result.length() << std::endl;
 
+    vector_result += vector2;
     std::cout << vector_result.x << std::endl;
     std::cout << vector_result.y << std::endl;
     std::cout << vector_result.z << std::endl;
