@@ -5,18 +5,24 @@
 ## Makefile
 ##
 
-SRC = ./src/Main.cpp
+SRC = ./src/Main.cpp\
+	./src/Vector3D.cpp\
 
-OBJ = $(SRC:.cpp=.o)
+OBJ_DIR = build
+OBJ = $(SRC:./src/%.cpp=$(OBJ_DIR)/%.o)
 
 NAME = raytracer
 
-FLAGS = -std=c++20 -Wall -Wextra -Werror -g3
+FLAGS = -std=c++20 -Wall -Wextra -g3
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
 	g++ $(FLAGS) -o $(NAME) $(OBJ)
+
+$(OBJ_DIR)/%.o: ./src/%.cpp
+	@mkdir -p $(OBJ_DIR)
+	g++ $(FLAGS) -c $< -o $@
 
 clean:
 	rm -f $(OBJ)

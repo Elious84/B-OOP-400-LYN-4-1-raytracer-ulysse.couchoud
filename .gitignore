@@ -1,1 +1,4 @@
 Dockerfile
+build
+raytracer
+vgcore.*
