@@ -7,6 +7,8 @@
 
 SRC = ./src/Main.cpp\
 	./src/Vector3D.cpp\
+	./src/Ray.cpp\
+	./src/Sphere.cpp\
 
 OBJ_DIR = build
 OBJ = $(SRC:./src/%.cpp=$(OBJ_DIR)/%.o)
