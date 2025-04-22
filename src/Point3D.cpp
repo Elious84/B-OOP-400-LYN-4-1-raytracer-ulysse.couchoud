@@ -5,7 +5,7 @@
 ** Point3D
 */
 
-#include "Point3D.hpp"
+#include "../include/Point3D.hpp"
 
 math::Point3D::Point3D(double x, double y, double z)
 {

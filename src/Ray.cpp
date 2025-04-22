@@ -5,7 +5,7 @@
 ** Ray
 */
 
-#include "Ray.hpp"
+#include "../include/Ray.hpp"
 
 RayTracer::Ray::Ray()
 {
