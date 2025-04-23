@@ -13,8 +13,8 @@ namespace math {
         public:
             Vector3D(double x = 0, double y = 0, double z = 0);
             ~Vector3D();
-            std::size_t length();
-            Vector3D dott(Vector3D vector1, Vector3D vector2);
+            double length();
+            double dot(const Vector3D &vector);
             Vector3D operator+(const Vector3D &vector);
             Vector3D operator+=(const Vector3D &vector);
             Vector3D operator-(const Vector3D &vector);

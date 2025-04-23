@@ -19,5 +19,12 @@ RayTracer::Sphere::~Sphere()
 
 bool RayTracer::Sphere::hits(RayTracer::Ray ray)
 {
-    return false;
+    math::Vector3D oc = ray.origin - _center;
+
+    double a = ray.direction.dot(ray.direction);
+    double b = 2.0 * oc.dot(ray.direction);
+    double c = oc.dot(oc) - (_radius * _radius);
+    double discriminant = b * b - 4 * a * c;
+
+    return discriminant >= 0;
 }

@@ -7,6 +7,9 @@
 
 #include "../include/Include.hpp"
 #include "../include/Vector3D.hpp"
+#include "../include/Point3D.hpp"
+#include "../include/Sphere.hpp"
+#include "../include/Ray.hpp"
 
 void printHelp()
 {
@@ -24,16 +27,31 @@ int main(int argc, char **argv)
         printHelp();
         return 0;
     }
-    math::Vector3D vector1(1, 2, 3);
-    math::Vector3D vector2(1, 2, 3);
+    // --- Partie 1 : Tests sur Vector3D
+    math::Vector3D v1(1, 2, 3);
+    math::Vector3D v2(4, -5, 6);
 
-    math::Vector3D vector_result(9, 9, 3);
+    std::cout << "Dot product: " << v1.dot(v2) << std::endl;
 
-    std::cout << vector_result.length() << std::endl;
+    math::Vector3D result = v1 + v2;
+    std::cout << "Addition result: (" << result.x << ", " << result.y << ", " << result.z << ")\n";
 
-    vector_result += vector2;
-    std::cout << vector_result.x << std::endl;
-    std::cout << vector_result.y << std::endl;
-    std::cout << vector_result.z << std::endl;
+    result *= 2;
+    std::cout << "After *= 2: (" << result.x << ", " << result.y << ", " << result.z << ")\n";
+
+    std::cout << "Length of v1: " << v1.length() << std::endl;
+
+    // --- Partie 2 : Test de Ray et Sphere
+    math::Point3D rayOrigin(0, 0, -5);
+    math::Vector3D rayDirection(0, 0, 1);
+    RayTracer::Ray ray(rayOrigin, rayDirection);
+
+    math::Point3D sphereCenter(0, 0, 0);
+    double sphereRadius = 1.0;
+    RayTracer::Sphere sphere(sphereCenter, sphereRadius);
+
+    bool intersects = sphere.hits(ray);
+    std::cout << "Ray intersects sphere? " << (intersects ? "Yes" : "No") << std::endl;
+
     return 0;
 }
