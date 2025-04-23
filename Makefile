@@ -11,6 +11,7 @@ SRC = ./src/Main.cpp\
 	./src/Sphere.cpp\
 	./src/Point3D.cpp\
 	./src/Rectangle3D.cpp\
+	./src/Camera.cpp\
 
 OBJ_DIR = build
 OBJ = $(SRC:./src/%.cpp=$(OBJ_DIR)/%.o)
