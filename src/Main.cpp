@@ -58,21 +58,31 @@ void printHelp()
 //     return 0;
 // }
 
+void write_color(math::Vector3D color)
+{
+    int r = static_cast<int>(color.x);
+    int g = static_cast<int>(color.y);
+    int b = static_cast<int>(color.z);
+
+    std::cout << r << " " << g << " " << b << std::endl;
+}
+
 int main ()
 {
+    std::cout << "P3\n" << 300 << " " << 300 << "\n255\n";
+
     RayTracer::Camera cam;
     RayTracer::Sphere s(math::Point3D(0 , 0 , -1), 0.5);
-    for (std::size_t y = 0; y < 50; y++) {
-        for (std::size_t x = 0; x < 50; x++) {
-            double u = static_cast<double>(x) / 49.0;
-            double v = static_cast<double>(y) / 49.0;
+    for (std::size_t y = 0; y < 300; y++) {
+        for (std::size_t x = 0; x < 300; x++) {
+            double u = static_cast<double>(x) / 299.0;
+            double v = static_cast<double>(y) / 299.0;
             RayTracer::Ray r = cam.ray(u, v);
             if (s.hits(r)){
-                std::cout << "#";
+                write_color(math::Vector3D(255, 0, 0));
             } else {
-                std::cout << ".";
+                write_color(math::Vector3D(0, 0, 255));
             }
         }
-        std::cout << "\n";
     }
 }

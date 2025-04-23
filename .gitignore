@@ -2,3 +2,4 @@ Dockerfile
 build
 raytracer
 vgcore.*
+*.ppm
