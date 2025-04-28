@@ -14,17 +14,17 @@ namespace math {
             Vector3D(double x = 0, double y = 0, double z = 0);
             ~Vector3D();
             double length();
-            double dot(const Vector3D &vector);
-            Vector3D operator+(const Vector3D &vector);
+            double dot(const Vector3D &vector) const;
+            Vector3D operator+(const Vector3D &vector) const;
             Vector3D operator+=(const Vector3D &vector);
-            Vector3D operator-(const Vector3D &vector);
+            Vector3D operator-(const Vector3D &vector) const;
             Vector3D operator-=(const Vector3D &vector);
-            Vector3D operator*(const Vector3D &vector);
+            Vector3D operator*(const Vector3D &vector) const;
             Vector3D operator*=(const Vector3D &vector);
 
-            Vector3D operator*(const double value);
+            Vector3D operator*(const double value) const;
             Vector3D operator*=(const double value);
-            Vector3D operator/(const double value);
+            Vector3D operator/(const double value) const;
             Vector3D operator/=(const double value);
             double x;
             double y;

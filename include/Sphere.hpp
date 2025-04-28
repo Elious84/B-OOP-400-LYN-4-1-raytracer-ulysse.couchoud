@@ -16,7 +16,7 @@ namespace RayTracer {
         public:
             Sphere(math::Point3D center, double radius);
             ~Sphere();
-            bool hits(RayTracer::Ray ray);
+            bool hits(RayTracer::Ray ray, math::Point3D &intersection);
         protected:
         private:
             math::Point3D _center;

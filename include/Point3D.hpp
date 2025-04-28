@@ -17,6 +17,7 @@ namespace math {
             Vector3D operator-(const math::Point3D &point);
             Point3D operator+(const math::Vector3D &vector);
             Point3D operator+=(const math::Vector3D &vector);
+            Point3D operator*(const math::Vector3D &vector);
             double x;
             double y;
             double z;

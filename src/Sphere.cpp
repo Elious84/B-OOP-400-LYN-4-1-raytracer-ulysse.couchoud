@@ -17,7 +17,7 @@ RayTracer::Sphere::~Sphere()
 {
 }
 
-bool RayTracer::Sphere::hits(RayTracer::Ray ray)
+bool RayTracer::Sphere::hits(RayTracer::Ray ray, math::Point3D &intersection)
 {
     math::Vector3D oc = ray.origin - _center;
 
@@ -26,5 +26,13 @@ bool RayTracer::Sphere::hits(RayTracer::Ray ray)
     double c = oc.dot(oc) - (_radius * _radius);
     double discriminant = b * b - 4 * a * c;
 
-    return discriminant >= 0;
+    if (discriminant < 0)
+        return false;
+    else {
+        double t1 = (-b - sqrt(discriminant) / 2 * a);
+        double t2 = (-b + sqrt(discriminant) / 2 * a);
+        double t = (t1 > 0) ? t1 : t2;
+        intersection = (ray.origin + t) * ray.direction;
+        return true;
+    }
 }

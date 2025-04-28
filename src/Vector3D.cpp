@@ -23,7 +23,7 @@ math::Vector3D::~Vector3D()
 {
 }
 
-math::Vector3D math::Vector3D::operator+(const Vector3D &vector)
+math::Vector3D math::Vector3D::operator+(const Vector3D &vector) const
 {
     return math::Vector3D(this->x + vector.x, this->y + vector.y, this->z + vector.z);
 }
@@ -33,7 +33,7 @@ math::Vector3D math::Vector3D::operator+=(const Vector3D &vector)
     return math::Vector3D(this->x += vector.x, this->y += vector.y, this->z += vector.z);
 }
 
-math::Vector3D math::Vector3D::operator-(const Vector3D &vector)
+math::Vector3D math::Vector3D::operator-(const Vector3D &vector) const
 {
     return math::Vector3D(this->x - vector.x, this->y - vector.y, this->z - vector.z);
 }
@@ -43,8 +43,8 @@ math::Vector3D math::Vector3D::operator-=(const Vector3D &vector)
     return math::Vector3D(this->x -= vector.x, this->y -= vector.y, this->z -= vector.z);
 }
 
-math::Vector3D math::Vector3D::operator*(const Vector3D &vector)
-{
+math::Vector3D math::Vector3D::operator*(const Vector3D &vector) const
+{ 
     return math::Vector3D(this->x * vector.x, this->y * vector.y, this->z * vector.z);
 }
 
@@ -53,7 +53,7 @@ math::Vector3D math::Vector3D::operator*=(const Vector3D &vector)
     return math::Vector3D(this->x *= vector.x, this->y *= vector.y, this->z *= vector.z);
 }
 
-math::Vector3D math::Vector3D::operator*(const double value)
+math::Vector3D math::Vector3D::operator*(const double value) const
 {
     return math::Vector3D(this->x * value, this->y * value, this->z * value);
 }
@@ -63,9 +63,9 @@ math::Vector3D math::Vector3D::operator*=(const double value)
     return math::Vector3D(this->x *= value, this->y *= value, this->z *= value);
 }
 
-math::Vector3D math::Vector3D::operator/(const double value)
+math::Vector3D math::Vector3D::operator/(const double value) const
 {
-    return math::Vector3D(this->x / value, this->y /= value, this->z /= value);
+    return math::Vector3D(this->x / value, this->y / value, this->z / value);
 }
 
 math::Vector3D math::Vector3D::operator/=(const double value)
@@ -73,7 +73,7 @@ math::Vector3D math::Vector3D::operator/=(const double value)
     return math::Vector3D(this->x /= value, this->y /= value, this->z /= value);
 }
 
-double math::Vector3D::dot(const math::Vector3D &vector)
+double math::Vector3D::dot(const math::Vector3D &vector) const
 {
     return (this->x * vector.x) + (y * vector.y) + (z * vector.z);
 }
