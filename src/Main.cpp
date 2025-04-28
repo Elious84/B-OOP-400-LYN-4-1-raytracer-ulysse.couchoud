@@ -40,8 +40,8 @@ int main()
 
     RayTracer::Camera cam;
     Light light(math::Point3D(0, 5, -1));
-    RayTracer::Sphere sphere1(math::Point3D(0 , 0.5 , -1), 0.2);
-    RayTracer::Sphere sphere2(math::Point3D(0 , -0.5 , -1), 0.2);
+    RayTracer::Sphere sphere1(math::Point3D(0 , 0, -1), 0.2);
+    //RayTracer::Sphere sphere2(math::Point3D(0 , -0.5 , -1), 0.2);
     for (std::size_t y = 0; y < 300; y++) {
         for (std::size_t x = 0; x < 300; x++) {
             math::Point3D intersection;
@@ -51,8 +51,8 @@ int main()
             RayTracer::Ray cam_r = cam.ray(u, v);
             if (sphere1.hits(cam_r, intersection)){
                 write_color(math::Vector3D(intersection.col.r, intersection.col.g, intersection.col.b));
-            } else if (sphere2.hits(cam_r, intersection)){
-                write_color(math::Vector3D(intersection.col.r, intersection.col.g, intersection.col.b));
+            //} else if (sphere2.hits(cam_r, intersection)){
+            //    write_color(math::Vector3D(intersection.col.r, intersection.col.g, intersection.col.b));
             } else {
                 write_color(math::Vector3D(100, 100, 100));
             }
