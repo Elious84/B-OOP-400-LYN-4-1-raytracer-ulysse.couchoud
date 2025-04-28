@@ -50,21 +50,11 @@ int main()
             double v = static_cast<double>(y) / 299.0;
             RayTracer::Ray cam_r = cam.ray(u, v);
             if (sphere1.hits(cam_r, intersection)){
-                math::Vector3D to_light = normalize(light.origin - intersection);
-                RayTracer::Ray light_r(intersection + to_light * 0.001, to_light);
-                if (sphere2.hits(light_r, shadow_intersection))
-                    write_color(math::Vector3D(125, 125, 24));
-                else
-                    write_color(math::Vector3D(255, 0, 0));
+                write_color(math::Vector3D(intersection.col.r, intersection.col.g, intersection.col.b));
             } else if (sphere2.hits(cam_r, intersection)){
-                math::Vector3D to_light = normalize(light.origin - intersection);
-                RayTracer::Ray light_r(intersection + to_light * 0.001, to_light);
-                if (sphere1.hits(light_r, shadow_intersection))
-                    write_color(math::Vector3D(125, 125, 24));
-                else
-                    write_color(math::Vector3D(0, 255, 0));
+                write_color(math::Vector3D(intersection.col.r, intersection.col.g, intersection.col.b));
             } else {
-                write_color(math::Vector3D(0, 0, 255));
+                write_color(math::Vector3D(100, 100, 100));
             }
         }
     }

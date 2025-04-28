@@ -20,5 +20,5 @@ namespace RayTracer {
             math::Vector3D direction;
         protected:
         private:
-    };    
+    };
 }

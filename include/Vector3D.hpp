@@ -31,5 +31,5 @@ namespace math {
             double z;
         protected:
         private:
-    };    
+    };
 }

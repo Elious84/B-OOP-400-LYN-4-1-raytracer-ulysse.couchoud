@@ -44,7 +44,7 @@ math::Vector3D math::Vector3D::operator-=(const Vector3D &vector)
 }
 
 math::Vector3D math::Vector3D::operator*(const Vector3D &vector) const
-{ 
+{
     return math::Vector3D(this->x * vector.x, this->y * vector.y, this->z * vector.z);
 }
 

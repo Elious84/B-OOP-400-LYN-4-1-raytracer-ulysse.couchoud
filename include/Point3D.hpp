@@ -9,6 +9,15 @@
 #include "Include.hpp"
 #include "Vector3D.hpp"
 
+class Color {
+    public:
+        Color();
+        ~Color();
+        int r;
+        int g;
+        int b;
+};
+
 namespace math {
     class Point3D {
         public:
@@ -21,7 +30,8 @@ namespace math {
             double x;
             double y;
             double z;
+            Color col;
         protected:
         private:
-    };    
+    };
 }
