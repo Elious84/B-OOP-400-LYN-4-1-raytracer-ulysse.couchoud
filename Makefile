@@ -15,6 +15,7 @@ SRC = ./src/Main.cpp\
 	./src/Light.cpp\
 	./src/AForms.cpp\
 	./src/Plane.cpp\
+	./src/Color.cpp\
 
 OBJ_DIR = build
 OBJ = $(SRC:./src/%.cpp=$(OBJ_DIR)/%.o)

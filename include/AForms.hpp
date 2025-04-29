@@ -19,12 +19,14 @@
     #define INCLUDED_AFORMS_HPP
 
 #include "IForms.hpp"
+#include "Color.hpp"
 
 class AForms : public IForms
 {
     private:
     protected:
         math::Point3D intersection;
+        Color color;
     public:
         AForms();
         ~AForms() = default;
@@ -32,6 +34,8 @@ class AForms : public IForms
         virtual bool hitsVerif(RayTracer::Ray ray) = 0;
         virtual math::Vector3D getIncidence() = 0;
         math::Point3D &getIntersection();
+        Color getColor();
+        void setColor(Color col);
 };
 
 #endif

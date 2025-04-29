@@ -35,6 +35,7 @@ bool RayTracer::Sphere::hits(RayTracer::Ray ray)
         double t = (t1 > 0) ? t1 : t2;
 
         intersection = ray.origin + ray.direction * t;
+        intersection.col = getColor();
         return true;
     }
 }

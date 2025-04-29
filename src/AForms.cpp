@@ -26,3 +26,13 @@ math::Point3D &AForms::getIntersection()
     return intersection;
 }
 
+Color AForms::getColor()
+{
+    return color;
+}
+
+void AForms::setColor(Color col)
+{
+    color = col;
+}
+

@@ -14,17 +14,6 @@ math::Point3D::Point3D(double x, double y, double z) : col()
     this->z = z;
 }
 
-Color::Color()
-{
-    r = 0;
-    g = 0;
-    b = 0;
-}
-
-Color::~Color()
-{
-}
-
 math::Point3D::~Point3D()
 {
 }

@@ -35,8 +35,12 @@ void Light::intensity_level(math::Point3D &intersection, math::Vector3D incidanc
     double angle = acos(cos_value);
     angle *= 180 / M_PI;
 
-    int intensity = 255 * (1 - angle / 180);
-    intersection.col.r = intensity;
-    intersection.col.g = intensity;
-    intersection.col.b = intensity;
+
+    ColorHSL tmp = intersection.col.RGB_to_HSL(intersection.col._color);
+    double lim = tmp._l * 0.2;
+    double intensity = std::min((1 - (angle / 180)), tmp._l);
+
+    intensity = std::max(intensity, lim);
+    tmp._l = intensity;
+    intersection.col._color = intersection.col.HSL_to_RGB(tmp);
 }
