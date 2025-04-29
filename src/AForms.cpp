@@ -17,7 +17,7 @@
 
 #include "../include/AForms.hpp"
 
-AForms::AForms() : intersection()
+AForms::AForms() : intersection(), color()
 {
 }
 
