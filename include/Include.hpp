@@ -15,3 +15,4 @@
 #include <thread>
 #include <fstream>
 #include <cmath>
+#include <bits/algorithmfwd.h>

@@ -16,7 +16,12 @@ class Light {
     public:
         Light(math::Point3D origin);
         ~Light();
-        math::Point3D origin;
+
+        void setOrigin(math::Point3D ori);
+        math::Point3D getOrigin();
+
+        void intensity_level(math::Point3D &intersection, math::Vector3D incidance);
     protected:
     private:
+        math::Point3D _origin;
 };

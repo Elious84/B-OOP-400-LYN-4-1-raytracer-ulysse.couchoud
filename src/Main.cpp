@@ -39,22 +39,25 @@ int main()
     std::cout << "P3\n" << 300 << " " << 300 << "\n255\n";
 
     RayTracer::Camera cam;
-    Light light(math::Point3D(0, 5, -1));
-    RayTracer::Sphere sphere1(math::Point3D(0 , 0, -1), 0.2);
+    Light light(math::Point3D(0, 10, -1));
+    RayTracer::Sphere sphere1(math::Point3D(0, 0.2, -1), 0.3);
     //RayTracer::Sphere sphere2(math::Point3D(0 , -0.5 , -1), 0.2);
     for (std::size_t y = 0; y < 300; y++) {
         for (std::size_t x = 0; x < 300; x++) {
-            math::Point3D intersection;
             math::Point3D shadow_intersection;
             double u = static_cast<double>(x) / 299.0;
             double v = static_cast<double>(y) / 299.0;
             RayTracer::Ray cam_r = cam.ray(u, v);
-            if (sphere1.hits(cam_r, intersection)){
-                write_color(math::Vector3D(intersection.col.r, intersection.col.g, intersection.col.b));
-            //} else if (sphere2.hits(cam_r, intersection)){
-            //    write_color(math::Vector3D(intersection.col.r, intersection.col.g, intersection.col.b));
+            if (sphere1.hits(cam_r)){
+                //if (sphere1.hitsVerif(RayTracer::Ray(sphere1.getIntersection(), (light.getOrigin() - sphere1.getIntersection()))))
+                //    write_color(math::Vector3D(0, 0, 0));
+                //else {
+                    light.intensity_level(sphere1.getIntersection(), sphere1.getIncidence());
+                    math::Point3D pt = sphere1.getIntersection();
+                    write_color(math::Vector3D(pt.col.r, pt.col.g, pt.col.b));
+                //}
             } else {
-                write_color(math::Vector3D(100, 100, 100));
+                write_color(math::Vector3D(255, 0, 255));
             }
         }
     }
