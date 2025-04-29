@@ -3,3 +3,4 @@ build
 raytracer
 vgcore.*
 *.ppm
+*.txt

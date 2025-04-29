@@ -34,16 +34,15 @@ bool RayTracer::Sphere::hits(RayTracer::Ray ray, math::Point3D &intersection)
         double t2 = (-b + sqrt(discriminant)) / (2 * a);
         double t = (t1 > 0) ? t1 : t2;
         intersection = ray.origin + ray.direction * t;
-        math::Vector3D inci = intersection - _center;
-        double scalaire = abs(inci.dot(ray.direction));
-        double norme_inci = sqrt(inci.x * inci.x + inci.y * inci.y + inci.z * inci.z);
-        double norme_ray = sqrt(ray.direction.x * ray.direction.x + ray.direction.y * ray.direction.y + ray.direction.z * ray.direction.z);
-        if (norme_inci == 0 || norme_ray == 0) {
-            std::cerr << "Error: norme_inci or norme_ray is zero, division by zero avoided." << std::endl;
-            return false;
-        }
 
-        double cos_value = scalaire / (norme_inci * norme_ray);
+        math::Vector3D inci = intersection - _center;
+        //Normalization:
+        inci = inci / sqrt(inci.dot(inci));
+        // double scalaire = abs(inci.dot(ray.direction));
+        // double norme_inci = sqrt(inci.x * inci.x + inci.y * inci.y + inci.z * inci.z);
+        // double norme_ray = sqrt(ray.direction.x * ray.direction.x + ray.direction.y * ray.direction.y + ray.direction.z * ray.direction.z);
+
+        double cos_value = inci.dot(ray.direction * -1);
         cos_value = std::clamp(cos_value, -1.0, 1.0);
 
         double angle = acos(cos_value);
@@ -55,9 +54,10 @@ bool RayTracer::Sphere::hits(RayTracer::Ray ray, math::Point3D &intersection)
         //std::cout << "cos_value: " << cos_value << ", angle: " << angle << std::endl;
         //std::cout << "\n\n";
 
-        intersection.col.r = 255 - abs(180 - (angle * 4));
-        intersection.col.g = 255 - abs(180 - (angle * 4));
-        intersection.col.b = 255 - abs(180 - (angle * 4));
+        int intensity = 255 * (1 - angle / 180);
+        intersection.col.r = intensity;
+        intersection.col.g = intensity;
+        intersection.col.b = intensity;
         return true;
     }
 }
