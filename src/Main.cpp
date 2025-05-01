@@ -39,8 +39,9 @@ int main()
     std::cout << "P3\n" << 1000 << " " << 1000 << "\n255\n";
 
     RayTracer::Camera cam;
-    Light light(math::Point3D(0, 10, -1));
+    Light light(math::Point3D(3, -1, -3));
     RayTracer::Sphere sphere1(math::Point3D(0, 0.2, -1), 0.3);
+    sphere1.setColor(Color(ColorRGB(255, 0, 0)));
     //RayTracer::Sphere sphere2(math::Point3D(0 , -0.5 , -1), 0.2);
     for (std::size_t y = 0; y < 1000; y++) {
         for (std::size_t x = 0; x < 1000; x++) {
@@ -54,7 +55,7 @@ int main()
                 //else {
                     light.intensity_level(sphere1.getIntersection(), sphere1.getIncidence());
                     math::Point3D pt = sphere1.getIntersection();
-                    write_color(math::Vector3D(pt.col.r, pt.col.g, pt.col.b));
+                    write_color(math::Vector3D(pt.col._color._r, pt.col._color._g, pt.col._color._b));
                 //}
             } else {
                 write_color(math::Vector3D(255, 0, 255));
