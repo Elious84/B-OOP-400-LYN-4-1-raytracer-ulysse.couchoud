@@ -10,7 +10,7 @@
 RayTracer::Plane::Plane(double position, math::Vector3D normal)
 {
     this->_position = position;
-    this->_normal = normal.normalize();
+    this->_normal = normal;
 }
 
 RayTracer::Plane::~Plane()
@@ -24,22 +24,31 @@ bool RayTracer::Plane::hits(RayTracer::Ray ray)
         return false;
 
     math::Vector3D rayOriginVector(ray.origin.x, ray.origin.y, ray.origin.z);
+    double discriminant = (_position - _normal.dot(rayOriginVector)) / denom;
 
-    double intersection = (_position - _normal.dot(rayOriginVector)) / denom;
-
-    //std::cout << "Intersection: " << intersection << std::endl;
-    math::Point3D hitPoint = ray.origin + ray.direction * intersection;
-    if (intersection <= 0){
+    if (discriminant <= 0){
         return false;
     } else {
+        intersection = ray.origin + ray.direction * discriminant;
+        intersection.col = getColor();
         return true;
     }
 }
 
 bool RayTracer::Plane::hitsVerif(RayTracer::Ray ray)
 {
-    auto intersection = (this->_center - ray.origin) * this->_normal / (ray.direction * this->_normal);
-    return false;
+    double denom = this->_normal.dot(ray.direction);
+    if (denom == 0)
+        return false;
+
+    math::Vector3D rayOriginVector(ray.origin.x, ray.origin.y, ray.origin.z);
+    double intersection = (_position - _normal.dot(rayOriginVector)) / denom;
+
+    if (intersection <= 0){
+        return false;
+    } else {
+        return true;
+    }
 }
 
 math::Vector3D RayTracer::Plane::getIncidence()
