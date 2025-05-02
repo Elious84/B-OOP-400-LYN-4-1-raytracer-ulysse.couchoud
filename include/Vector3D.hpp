@@ -15,12 +15,14 @@ namespace math {
             ~Vector3D();
             double length();
             double dot(const Vector3D &vector) const;
+            math::Vector3D normalize() const;
             Vector3D operator+(const Vector3D &vector) const;
             Vector3D operator+=(const Vector3D &vector);
             Vector3D operator-(const Vector3D &vector) const;
             Vector3D operator-=(const Vector3D &vector);
             Vector3D operator*(const Vector3D &vector) const;
             Vector3D operator*=(const Vector3D &vector);
+            Vector3D operator/(const Vector3D &vector) const;
 
             Vector3D operator*(const double value) const;
             Vector3D operator*=(const double value);

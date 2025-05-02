@@ -7,10 +7,10 @@
 
 #include "../include/Plane.hpp"
 
-RayTracer::Plane::Plane(math::Point3D center, double radius)
+RayTracer::Plane::Plane(double position, math::Vector3D normal)
 {
-    this->_center = center;
-    this->_radius = radius;
+    this->_position = position;
+    this->_normal = normal.normalize();
 }
 
 RayTracer::Plane::~Plane()
@@ -19,38 +19,27 @@ RayTracer::Plane::~Plane()
 
 bool RayTracer::Plane::hits(RayTracer::Ray ray)
 {
-    math::Vector3D oc = ray.origin - _center;
-
-    double a = ray.direction.dot(ray.direction);
-    double b = 2.0 * oc.dot(ray.direction);
-    double c = oc.dot(oc) - (_radius * _radius);
-    double discriminant = b * b - 4 * a * c;
-
-    if (discriminant < 0)
+    double denom = this->_normal.dot(ray.direction);
+    if (denom == 0)
         return false;
-    else {
-        double t1 = (-b - sqrt(discriminant)) / (2 * a);
-        double t2 = (-b + sqrt(discriminant)) / (2 * a);
-        double t = (t1 > 0) ? t1 : t2;
 
-        intersection = ray.origin + ray.direction * t;
+    math::Vector3D rayOriginVector(ray.origin.x, ray.origin.y, ray.origin.z);
+
+    double intersection = (_position - _normal.dot(rayOriginVector)) / denom;
+
+    //std::cout << "Intersection: " << intersection << std::endl;
+    math::Point3D hitPoint = ray.origin + ray.direction * intersection;
+    if (intersection <= 0){
+        return false;
+    } else {
         return true;
     }
 }
 
 bool RayTracer::Plane::hitsVerif(RayTracer::Ray ray)
 {
-    math::Vector3D oc = ray.origin - _center;
-
-    double a = ray.direction.dot(ray.direction);
-    double b = 2.0 * oc.dot(ray.direction);
-    double c = oc.dot(oc) - (_radius * _radius);
-    double discriminant = b * b - 4 * a * c;
-
-    if (discriminant < 0)
-        return false;
-    else
-        return true;
+    auto intersection = (this->_center - ray.origin) * this->_normal / (ray.direction * this->_normal);
+    return false;
 }
 
 math::Vector3D RayTracer::Plane::getIncidence()

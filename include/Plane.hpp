@@ -11,14 +11,15 @@
 namespace RayTracer {
     class Plane : public AForms {
         public:
-            Plane(math::Point3D center, double radius);
+            Plane(double position, math::Vector3D normal);
             ~Plane();
             bool hits(RayTracer::Ray ray) override;
             bool hitsVerif(RayTracer::Ray ray) override;
             math::Vector3D getIncidence() override;
         protected:
         private:
+            double _position;
             math::Point3D _center;
-            double _radius;
+            math::Vector3D _normal;
     };
 }
