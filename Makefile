@@ -12,10 +12,12 @@ SRC = ./src/Main.cpp\
 	./src/Point3D.cpp\
 	./src/Rectangle3D.cpp\
 	./src/Camera.cpp\
-	./src/Light.cpp\
 	./src/AForms.cpp\
 	./src/Plane.cpp\
 	./src/Color.cpp\
+	./src/light/Torch.cpp\
+	./src/light/ALight.cpp\
+	./src/AMaterials.cpp\
 
 OBJ_DIR = build
 OBJ = $(SRC:./src/%.cpp=$(OBJ_DIR)/%.o)
@@ -30,13 +32,15 @@ $(NAME): $(OBJ)
 	g++ $(FLAGS) -o $(NAME) $(OBJ)
 
 $(OBJ_DIR)/%.o: ./src/%.cpp
-	@mkdir -p $(OBJ_DIR)
+	@mkdir -p $(dir $@)
 	g++ $(FLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJ)
+	rm -rf $(OBJ_DIR)
 
 fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
+
+.PHONY: all clean fclean re
