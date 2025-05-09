@@ -5,6 +5,8 @@
 ** Light
 */
 
+#ifndef TORCH_HPP
+    #define TORCH_HPP
 #include "ALight.hpp"
 
 class Torch : public ALight
@@ -21,3 +23,5 @@ class Torch : public ALight
     private:
         math::Point3D _origin;
 };
+
+#endif // TORCH_HPP

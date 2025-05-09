@@ -15,7 +15,7 @@
 namespace RayTracer {
     class Camera {
         public:
-            Camera();
+            Camera(math::Point3D origin = math::Point3D(0, 0, 0));
             ~Camera();
             math::Point3D origin;
             Rectangle3D screen;

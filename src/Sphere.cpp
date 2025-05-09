@@ -59,3 +59,8 @@ math::Vector3D RayTracer::Sphere::getIncidence()
 {
     return intersection - _center;
 }
+
+math::Point3D RayTracer::Sphere::getCenter()
+{
+    return _center;
+}

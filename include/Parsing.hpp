@@ -1,0 +1,51 @@
+/*
+** EPITECH PROJECT, 2025
+** Untitled (Workspace)
+** File description:
+** Parsing
+*/
+
+#pragma once
+#include "Include.hpp"
+#include "Point3D.hpp"
+#include "Vector3D.hpp"
+#include "Camera.hpp"
+#include "Sphere.hpp"
+#include "Plane.hpp"
+#include "Torch.hpp"
+#include <libconfig.h++>
+
+class Parsing {
+    public:
+        Parsing(std::string filename);
+        ~Parsing();
+        int openfile();
+
+        // class Error : public std::exception {
+        //     public:
+        //         Error(std::string errorMsg);
+        //         ~Error();
+        //         virtual const char *what() const noexcept;
+        //     private:
+        //         std::string _errorMsg;
+        // };
+        int parseCamera(const libconfig::Setting &camera);
+        int parsePrimitives(const libconfig::Setting &primitives);
+        int parseLights(const libconfig::Setting &lights);
+        std::size_t getWinHeight();
+        std::size_t getWinWidth();
+        RayTracer::Camera getCam() const;
+        std::vector<RayTracer::Sphere> getSpheres() const;
+        std::vector<RayTracer::Plane> getPlanes() const;
+        std::vector<Torch> getLightPoints() const;
+
+    protected:
+    private:
+        std::size_t _winHeight;
+        std::size_t _winWidth;
+        RayTracer::Camera _cam;
+        std::string _filename;
+        std::vector<RayTracer::Sphere> _spheres;
+        std::vector<RayTracer::Plane> _planes;
+        std::vector<Torch> _lightPoints;
+};

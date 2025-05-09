@@ -18,6 +18,8 @@ SRC = ./src/Main.cpp\
 	./src/light/Torch.cpp\
 	./src/light/ALight.cpp\
 	./src/AMaterials.cpp\
+	./src/Cylinder.cpp\
+    ./src/Parsing.cpp\
 
 OBJ_DIR = build
 OBJ = $(SRC:./src/%.cpp=$(OBJ_DIR)/%.o)
@@ -29,7 +31,7 @@ FLAGS = -std=c++20 -Wall -Wextra -g3
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	g++ $(FLAGS) -o $(NAME) $(OBJ)
+	g++ $(FLAGS) -o $(NAME) $(OBJ) -lconfig++
 
 $(OBJ_DIR)/%.o: ./src/%.cpp
 	@mkdir -p $(dir $@)
