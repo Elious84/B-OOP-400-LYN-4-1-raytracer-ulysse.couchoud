@@ -17,7 +17,7 @@
 
 #include "../include/AForms.hpp"
 
-AForms::AForms() : intersection(), color()
+AForms::AForms() : intersection(), color(), material(AMaterials::Ceramic())
 {
 }
 
@@ -26,7 +26,7 @@ math::Point3D &AForms::getIntersection()
     return intersection;
 }
 
-Color AForms::getColor()
+Color &AForms::getColor()
 {
     return color;
 }
@@ -35,4 +35,16 @@ void AForms::setColor(Color col)
 {
     color = col;
 }
+
+AMaterials &AForms::getMaterial()
+{
+    return material;
+}
+
+void AForms::setMaterial(AMaterials material)
+{
+    this->material = material;
+}
+
+
 

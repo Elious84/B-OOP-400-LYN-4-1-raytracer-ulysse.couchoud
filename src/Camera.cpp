@@ -7,7 +7,7 @@
 
 #include "../include/Camera.hpp"
 
-RayTracer::Camera::Camera(math::Point3D origin) : origin(origin), screen(math::Point3D(-1, -1, -1), math::Vector3D(2, 0, 0), math::Vector3D(0, 2, 0))
+RayTracer::Camera::Camera(math::Point3D origin, Rectangle3D screen) : origin(origin), screen(screen)
 {
 }
 

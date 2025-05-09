@@ -16,6 +16,7 @@ namespace RayTracer {
             bool hits(RayTracer::Ray ray) override;
             bool hitsVerif(RayTracer::Ray ray) override;
             math::Vector3D getIncidence() override;
+            math::Point3D getPosition() override;
         protected:
         private:
             double _position;

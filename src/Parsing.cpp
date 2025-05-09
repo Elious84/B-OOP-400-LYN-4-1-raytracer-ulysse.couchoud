@@ -43,7 +43,8 @@ int Parsing::parseCamera(const libconfig::Setting &camera)
         double fieldOfView;
         camera.lookupValue("fieldOfView", fieldOfView);
 
-        _cam = (math::Point3D(posX, posY, posZ));
+        _cam = RayTracer::Camera(math::Point3D(posX, posY, posZ),
+                Rectangle3D(math::Point3D(-1, -1, -1), math::Vector3D((2.0f * width / 1000.0f), 0, 0), math::Vector3D(0, (2.0f * height / 1000.0f), 0)));
         _winHeight = height;
         _winWidth = width;
 
@@ -57,25 +58,28 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
 {
     try {
         const libconfig::Setting &spheres = primitives["spheres"];
+        //std::cout << spheres.getLength() << std::endl;
         for (int i = 0; i < spheres.getLength(); ++i) {
             // Spheres
             const libconfig::Setting &sphere = spheres[i];
-    
+
             double posX, posY, posZ, radius;
             int colorR, colorG, colorB;
-    
+
             sphere.lookupValue("x", posX);
             sphere.lookupValue("y", posY);
             sphere.lookupValue("z", posZ);
             sphere.lookupValue("r", radius);
-    
+
             const libconfig::Setting &color = sphere["color"];
             color.lookupValue("r", colorR);
             color.lookupValue("g", colorG);
             color.lookupValue("b", colorB);
-    
+
             this->_spheres.push_back(RayTracer::Sphere(math::Point3D(posX, posY, posZ), radius));
             this->_spheres.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
+            this->_spheres.back().setMaterial(AMaterials::Ceramic());
+            this->_spheres.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
         }
 
         // Planes
@@ -104,6 +108,8 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
 
             this->_planes.push_back(RayTracer::Plane(pos, math::Vector3D(norX, norY, norZ)));
             this->_planes.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
+            this->_planes.back().setMaterial(AMaterials::Ceramic());
+            this->_planes.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
         }
 
     } catch(const libconfig::SettingNotFoundException &nfex) {
@@ -119,13 +125,13 @@ int Parsing::parseLights(const libconfig::Setting &lights)
         for (int i = 0; i < points.getLength(); ++i) {
             // Spheres
             const libconfig::Setting &point = points[i];
-    
+
             double posX, posY, posZ;
-    
+
             point.lookupValue("x", posX);
             point.lookupValue("y", posY);
             point.lookupValue("z", posZ);
-    
+
             this->_lightPoints.push_back((math::Point3D(posX, posY, posZ)));
         }
 

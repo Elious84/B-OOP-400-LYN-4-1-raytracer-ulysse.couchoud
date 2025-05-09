@@ -64,3 +64,8 @@ math::Point3D RayTracer::Sphere::getCenter()
 {
     return _center;
 }
+
+math::Point3D RayTracer::Sphere::getPosition()
+{
+    return _center;
+}

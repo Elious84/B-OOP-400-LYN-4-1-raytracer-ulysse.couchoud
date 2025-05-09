@@ -22,6 +22,7 @@ namespace RayTracer {
             bool hitsVerif(RayTracer::Ray ray) override;
             math::Vector3D getIncidence() override;
             math::Point3D getCenter();
+            math::Point3D getPosition() override;
         protected:
         private:
             math::Point3D _center;

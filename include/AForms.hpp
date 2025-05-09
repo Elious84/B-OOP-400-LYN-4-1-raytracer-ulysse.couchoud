@@ -27,15 +27,19 @@ class AForms : public IForms
     protected:
         math::Point3D intersection;
         Color color;
+        AMaterials material;
     public:
         AForms();
         ~AForms() = default;
         virtual bool hits(RayTracer::Ray ray) = 0;
         virtual bool hitsVerif(RayTracer::Ray ray) = 0;
         virtual math::Vector3D getIncidence() = 0;
-        math::Point3D &getIntersection();
-        Color getColor();
-        void setColor(Color col);
+        math::Point3D &getIntersection() override;
+        Color &getColor() override;
+        AMaterials &getMaterial() override;
+        void setMaterial(AMaterials material) override;
+        void setColor(Color col) override;
+        virtual math::Point3D getPosition() = 0;
 };
 
 #endif
