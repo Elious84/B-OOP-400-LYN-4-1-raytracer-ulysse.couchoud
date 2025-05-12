@@ -12,6 +12,7 @@
 #include "Camera.hpp"
 #include "Sphere.hpp"
 #include "Plane.hpp"
+#include "Cone.hpp"
 #include "Torch.hpp"
 #include <libconfig.h++>
 
@@ -37,6 +38,7 @@ class Parsing {
         RayTracer::Camera getCam() const;
         std::vector<RayTracer::Sphere> getSpheres() const;
         std::vector<RayTracer::Plane> getPlanes() const;
+        std::vector<RayTracer::Cone> getCones() const;
         std::vector<Torch> getLightPoints() const;
 
     protected:
@@ -47,5 +49,6 @@ class Parsing {
         std::string _filename;
         std::vector<RayTracer::Sphere> _spheres;
         std::vector<RayTracer::Plane> _planes;
+        std::vector<RayTracer::Cone> _cones;
         std::vector<Torch> _lightPoints;
 };

@@ -57,63 +57,106 @@ int Parsing::parseCamera(const libconfig::Setting &camera)
 int Parsing::parsePrimitives(const libconfig::Setting &primitives)
 {
     try {
-        const libconfig::Setting &spheres = primitives["spheres"];
-        //std::cout << spheres.getLength() << std::endl;
-        for (int i = 0; i < spheres.getLength(); ++i) {
-            // Spheres
-            const libconfig::Setting &sphere = spheres[i];
+        // Parse Spheres
+        if (primitives.exists("spheres")) {
+            const libconfig::Setting &spheres = primitives["spheres"];
+            for (int i = 0; i < spheres.getLength(); ++i) {
+                const libconfig::Setting &sphere = spheres[i];
 
-            double posX, posY, posZ, radius;
-            int colorR, colorG, colorB;
+                double posX, posY, posZ, radius;
+                int colorR, colorG, colorB;
 
-            sphere.lookupValue("x", posX);
-            sphere.lookupValue("y", posY);
-            sphere.lookupValue("z", posZ);
-            sphere.lookupValue("r", radius);
+                sphere.lookupValue("x", posX);
+                sphere.lookupValue("y", posY);
+                sphere.lookupValue("z", posZ);
+                sphere.lookupValue("r", radius);
 
-            const libconfig::Setting &color = sphere["color"];
-            color.lookupValue("r", colorR);
-            color.lookupValue("g", colorG);
-            color.lookupValue("b", colorB);
+                const libconfig::Setting &color = sphere["color"];
+                color.lookupValue("r", colorR);
+                color.lookupValue("g", colorG);
+                color.lookupValue("b", colorB);
 
-            this->_spheres.push_back(RayTracer::Sphere(math::Point3D(posX, posY, posZ), radius));
-            this->_spheres.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
-            this->_spheres.back().setMaterial(AMaterials::Ceramic());
-            this->_spheres.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
+                this->_spheres.push_back(RayTracer::Sphere(math::Point3D(posX, posY, posZ), radius));
+                this->_spheres.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
+                this->_spheres.back().setMaterial(AMaterials::Ceramic());
+                this->_spheres.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
+            }
         }
 
-        // Planes
-        const libconfig::Setting &planes = primitives["planes"];
-        for (int i = 0; i < planes.getLength(); i++){
-            const libconfig::Setting &plane = planes[i];
+        // Parse Planes
+        if (primitives.exists("planes")) {
+            const libconfig::Setting &planes = primitives["planes"];
+            for (int i = 0; i < planes.getLength(); i++){
+                const libconfig::Setting &plane = planes[i];
 
-            double norX, norY, norZ, pos;
-            int colorR, colorG, colorB;
+                double norX, norY, norZ, pos;
+                int colorR, colorG, colorB;
 
-            const libconfig::Setting &color = plane["color"];
-            plane.lookupValue("position", pos);
-            color.lookupValue("r", colorR);
-            color.lookupValue("g", colorG);
-            color.lookupValue("b", colorB);
+                const libconfig::Setting &color = plane["color"];
+                plane.lookupValue("position", pos);
+                color.lookupValue("r", colorR);
+                color.lookupValue("g", colorG);
+                color.lookupValue("b", colorB);
 
-            const libconfig::Setting &axis = plane["axis"];
-            axis.lookupValue("x", norX);
-            axis.lookupValue("y", norY);
-            axis.lookupValue("z", norZ);
+                const libconfig::Setting &axis = plane["axis"];
+                axis.lookupValue("x", norX);
+                axis.lookupValue("y", norY);
+                axis.lookupValue("z", norZ);
 
-            // std::cout << norX << std::endl;
-            // std::cout << norY << std::endl;
-            // std::cout << norZ << std::endl;
-            // std::cout << pos << std::endl;
+                this->_planes.push_back(RayTracer::Plane(pos, math::Vector3D(norX, norY, norZ)));
+                this->_planes.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
+                this->_planes.back().setMaterial(AMaterials::Ceramic());
+                this->_planes.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
+            }
+        }
 
-            this->_planes.push_back(RayTracer::Plane(pos, math::Vector3D(norX, norY, norZ)));
-            this->_planes.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
-            this->_planes.back().setMaterial(AMaterials::Ceramic());
-            this->_planes.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
+        // Parse Cones
+        if (primitives.exists("cones")) {
+            const libconfig::Setting &cones = primitives["cones"];
+            for (int i = 0; i < cones.getLength(); i++){
+                const libconfig::Setting &cone = cones[i];
+
+                double apexX, apexY, apexZ;
+                double axisX, axisY, axisZ;
+                double angle, height;
+                int colorR, colorG, colorB;
+
+                // Récupérer les coordonnées du sommet
+                cone.lookupValue("apex_x", apexX);
+                cone.lookupValue("apex_y", apexY);
+                cone.lookupValue("apex_z", apexZ);
+
+                // Récupérer la direction de l'axe
+                const libconfig::Setting &axis = cone["axis"];
+                axis.lookupValue("x", axisX);
+                axis.lookupValue("y", axisY);
+                axis.lookupValue("z", axisZ);
+
+                // Récupérer l'angle et la hauteur
+                cone.lookupValue("angle", angle);
+                cone.lookupValue("height", height);
+
+                // Récupérer la couleur
+                const libconfig::Setting &color = cone["color"];
+                color.lookupValue("r", colorR);
+                color.lookupValue("g", colorG);
+                color.lookupValue("b", colorB);
+
+                // Créer et configurer le cône
+                this->_cones.push_back(RayTracer::Cone(
+                    math::Point3D(apexX, apexY, apexZ),
+                    math::Vector3D(axisX, axisY, axisZ),
+                    angle,
+                    height
+                ));
+                this->_cones.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
+                this->_cones.back().setMaterial(AMaterials::Ceramic());
+                this->_cones.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
+            }
         }
 
     } catch(const libconfig::SettingNotFoundException &nfex) {
-        std::cerr << "No 'primitives' setting in configuration file." << std::endl;
+        std::cerr << "Error in 'primitives' setting in configuration file: " << nfex.what() << std::endl;
     }
     return 0;
 }
@@ -123,7 +166,6 @@ int Parsing::parseLights(const libconfig::Setting &lights)
     try {
         const libconfig::Setting &points = lights["point"];
         for (int i = 0; i < points.getLength(); ++i) {
-            // Spheres
             const libconfig::Setting &point = points[i];
 
             double posX, posY, posZ;
@@ -172,6 +214,11 @@ std::vector<RayTracer::Sphere> Parsing::getSpheres() const
 std::vector<RayTracer::Plane> Parsing::getPlanes() const
 {
     return this->_planes;
+}
+
+std::vector<RayTracer::Cone> Parsing::getCones() const
+{
+    return this->_cones;
 }
 
 std::vector<Torch> Parsing::getLightPoints() const

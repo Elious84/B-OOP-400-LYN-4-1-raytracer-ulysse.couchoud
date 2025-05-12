@@ -9,6 +9,7 @@ SRC = ./src/Main.cpp\
 	./src/Vector3D.cpp\
 	./src/Ray.cpp\
 	./src/Sphere.cpp\
+	./src/Cone.cpp\
 	./src/Point3D.cpp\
 	./src/Rectangle3D.cpp\
 	./src/Camera.cpp\

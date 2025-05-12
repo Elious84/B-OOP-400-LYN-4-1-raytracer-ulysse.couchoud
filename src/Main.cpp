@@ -14,6 +14,7 @@
 #include "../include/Rectangle3D.hpp"
 #include "../include/Torch.hpp"
 #include "../include/Plane.hpp"
+#include "../include/Cone.hpp"
 #include "../include/Parsing.hpp"
 #include "../include/Cylinder.hpp"
 
@@ -60,21 +61,17 @@ bool check_forms(RayTracer::Ray ray, std::vector<IForms*> forms, math::Point3D c
                 write_color(math::Vector3D(0, 0, 0));
                 return true;
             }
-            // Get intersection point and normal
             math::Point3D hitPoint = form->getIntersection();
             math::Vector3D normal = form->getIncidence();
             normal = normal * (1.0 / normal.length());
-            // Calculate view direction
             math::Vector3D viewDir = hitPoint - cam_org;
             viewDir = viewDir * (1.0 / viewDir.length());
-            // Calculate Phong lighting
             Color finalColor = light[0].calculatePhong(
                 hitPoint,
                 normal,
                 viewDir,
                 form->getMaterial()
             );
-            // Write the calculated color
             write_color(math::Vector3D(
                 finalColor._color._r,
                 finalColor._color._g,
@@ -97,11 +94,15 @@ int main(int argc, char **argv)
 
     std::vector<RayTracer::Sphere> spheres = parsing.getSpheres();
     std::vector<RayTracer::Plane> planes = parsing.getPlanes();
+    std::vector<RayTracer::Cone> cones = parsing.getCones();
     std::vector<Torch> points = parsing.getLightPoints();
 
     std::vector<IForms *> forms;
     for (std::size_t i = 0; i < spheres.size(); i++) {
         forms.push_back(&spheres[i]);
+    }
+    for (std::size_t i = 0; i < cones.size(); i++) {
+        forms.push_back(&cones[i]);
     }
     for (std::size_t i = 0; i < planes.size(); i++) {
         forms.push_back(&planes[i]);
