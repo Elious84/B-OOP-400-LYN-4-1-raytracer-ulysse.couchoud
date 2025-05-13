@@ -34,7 +34,7 @@ bool RayTracer::Cylinder::hits(RayTracer::Ray ray)
         double t2 = (-b + sqrt(discriminant)) / (2 * a);
         double t = (t1 > 0) ? t1 : t2;
 
-        intersection = ray.origin + ray.direction.dot(t);
+        intersection = ray.origin + ray.direction * t;
         intersection.col = getColor();
         return true;
     }
@@ -58,4 +58,9 @@ bool RayTracer::Cylinder::hitsVerif(RayTracer::Ray ray)
 math::Vector3D RayTracer::Cylinder::getIncidence()
 {
     return intersection - _center;
+}
+
+math::Point3D RayTracer::Cylinder::getPosition()
+{
+    return _center;
 }

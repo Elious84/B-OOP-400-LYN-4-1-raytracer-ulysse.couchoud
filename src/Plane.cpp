@@ -54,7 +54,7 @@ bool RayTracer::Plane::hitsVerif(RayTracer::Ray ray)
 
 math::Vector3D RayTracer::Plane::getIncidence()
 {
-    return intersection - _center;
+    return _normal;
 }
 
 math::Point3D RayTracer::Plane::getPosition()
