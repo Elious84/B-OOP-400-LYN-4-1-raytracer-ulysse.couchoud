@@ -99,7 +99,7 @@ class AMaterials : public IMaterials
         );
     }
 
-    static AMaterials No() {
+    static AMaterials Default() {
         return AMaterials(
             {0.6f, 0.6f, 0.6f},
             {0.8f, 0.8f, 0.8f},

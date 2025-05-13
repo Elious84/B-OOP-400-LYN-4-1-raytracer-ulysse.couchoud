@@ -14,6 +14,7 @@
 #include "Plane.hpp"
 #include "Cone.hpp"
 #include "Torch.hpp"
+#include "AMaterials.hpp"
 #include <libconfig.h++>
 
 class Parsing {
@@ -40,6 +41,7 @@ class Parsing {
         std::vector<RayTracer::Plane> getPlanes() const;
         std::vector<RayTracer::Cone> getCones() const;
         std::vector<Torch> getLightPoints() const;
+        AMaterials getMaterial(std::string material) const;
 
     protected:
     private:
