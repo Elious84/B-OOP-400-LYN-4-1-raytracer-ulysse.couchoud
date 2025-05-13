@@ -11,7 +11,6 @@ RayTracer::Plane::Plane(double position, math::Vector3D normal)
 {
     this->_position = position;
     this->_normal = normal;
-    this->_center = math::Point3D(0, 0, position);
 }
 
 RayTracer::Plane::~Plane()

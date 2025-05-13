@@ -98,6 +98,15 @@ class AMaterials : public IMaterials
             76.8f                        // shininess (sharp highlights)
         );
     }
+
+    static AMaterials No() {
+        return AMaterials(
+            {0.6f, 0.6f, 0.6f},
+            {0.8f, 0.8f, 0.8f},
+            {0.5f, 0.9f, 0.5f},
+            76.0f
+        );
+    }
 };
 
 #endif
