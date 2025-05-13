@@ -16,6 +16,24 @@ Parsing::~Parsing()
 {
 }
 
+AMaterials Parsing::getMaterial(std::string material) const
+{
+    std::transform(material.begin(), material.end(), material.begin(),
+        [](unsigned char c){ return std::tolower(c); });
+    if (material == "ceramic")
+        return AMaterials::Ceramic();
+    else if (material == "glass")
+        return AMaterials::Glass();
+    else if (material == "metal")
+        return AMaterials::Metal();
+    else if (material == "plastic")
+        return AMaterials::Plastic();
+    else if (material == "rubber")
+        return AMaterials::Rubber();
+    else 
+        return AMaterials::Default();
+}
+
 int Parsing::parseCamera(const libconfig::Setting &camera)
 {
     try {
@@ -65,6 +83,9 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
 
                 double posX, posY, posZ, radius;
                 int colorR, colorG, colorB;
+                std::string material;
+                
+                sphere.lookupValue("material", material);
 
                 sphere.lookupValue("x", posX);
                 sphere.lookupValue("y", posY);
@@ -78,7 +99,7 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
 
                 this->_spheres.push_back(RayTracer::Sphere(math::Point3D(posX, posY, posZ), radius));
                 this->_spheres.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
-                this->_spheres.back().setMaterial(AMaterials::Ceramic());
+                this->_spheres.back().setMaterial(this->getMaterial(material));
                 this->_spheres.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
             }
         }
@@ -91,6 +112,9 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
 
                 double norX, norY, norZ, pos;
                 int colorR, colorG, colorB;
+                std::string material;
+                
+                plane.lookupValue("material", material);
 
                 const libconfig::Setting &color = plane["color"];
                 plane.lookupValue("position", pos);
@@ -105,7 +129,7 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
 
                 this->_planes.push_back(RayTracer::Plane(pos, math::Vector3D(norX, norY, norZ)));
                 this->_planes.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
-                this->_planes.back().setMaterial(AMaterials::Ceramic());
+                this->_planes.back().setMaterial(this->getMaterial(material));
                 this->_planes.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
             }
         }
@@ -120,6 +144,9 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 double axisX, axisY, axisZ;
                 double angle, height;
                 int colorR, colorG, colorB;
+                std::string material;
+                
+                cone.lookupValue("material", material);
 
                 // Récupérer les coordonnées du sommet
                 cone.lookupValue("apex_x", apexX);
@@ -150,7 +177,7 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                     height
                 ));
                 this->_cones.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
-                this->_cones.back().setMaterial(AMaterials::Ceramic());
+                this->_cones.back().setMaterial(this->getMaterial(material));
                 this->_cones.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
             }
         }
