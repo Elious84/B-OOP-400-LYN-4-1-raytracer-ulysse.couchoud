@@ -7,9 +7,9 @@
 
 #include "../include/Plane.hpp"
 
-RayTracer::Plane::Plane(double position, math::Vector3D normal)
+RayTracer::Plane::Plane(math::Point3D point, math::Vector3D normal)
 {
-    this->_position = position;
+    this->_point = point;
     this->_normal = normal;
 }
 
@@ -23,10 +23,13 @@ bool RayTracer::Plane::hits(RayTracer::Ray ray)
     if (denom == 0)
         return false;
 
-    math::Vector3D rayOriginVector(ray.origin.x, ray.origin.y, ray.origin.z);
-    double discriminant = (_position - _normal.dot(rayOriginVector)) / denom;
+    // Calculate vector from ray origin to point on plane
+    math::Vector3D rayToPoint = _point - ray.origin;
 
-    if (discriminant <= 0){
+    // Calculate intersection parameter
+    double discriminant = _normal.dot(rayToPoint) / denom;
+
+    if (discriminant <= 0) {
         return false;
     } else {
         intersection = ray.origin + ray.direction * discriminant;
@@ -41,10 +44,13 @@ bool RayTracer::Plane::hitsVerif(RayTracer::Ray ray)
     if (denom == 0)
         return false;
 
-    math::Vector3D rayOriginVector(ray.origin.x, ray.origin.y, ray.origin.z);
-    double intersection = (_position - _normal.dot(rayOriginVector)) / denom;
+    // Calculate vector from ray origin to point on plane
+    math::Vector3D rayToPoint = _point - ray.origin;
 
-    if (intersection <= 0){
+    // Calculate intersection parameter
+    double intersection = _normal.dot(rayToPoint) / denom;
+
+    if (intersection <= 0) {
         return false;
     } else {
         return true;
@@ -58,5 +64,5 @@ math::Vector3D RayTracer::Plane::getIncidence()
 
 math::Point3D RayTracer::Plane::getPosition()
 {
-    return _center;
+    return _point;
 }

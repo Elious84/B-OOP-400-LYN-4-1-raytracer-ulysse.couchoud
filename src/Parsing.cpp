@@ -112,33 +112,34 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
         // Parse Planes
         if (primitives.exists("planes")) {
             const libconfig::Setting &planes = primitives["planes"];
-            for (int i = 0; i < planes.getLength(); i++) {
+            for (int i = 0; i < planes.getLength(); i++){
                 const libconfig::Setting &plane = planes[i];
 
-                double norX, norY, norZ, pos;
+                double norX, norY, norZ, posX, posY, posZ;
                 int colorR, colorG, colorB;
                 std::string material;
 
                 plane.lookupValue("material", material);
 
                 const libconfig::Setting &color = plane["color"];
-                plane.lookupValue("position", pos);
                 color.lookupValue("r", colorR);
                 color.lookupValue("g", colorG);
                 color.lookupValue("b", colorB);
+
+                const libconfig::Setting &position = plane["position"];
+                position.lookupValue("x", posX);
+                position.lookupValue("y", posY);
+                position.lookupValue("z", posZ);
 
                 const libconfig::Setting &axis = plane["axis"];
                 axis.lookupValue("x", norX);
                 axis.lookupValue("y", norY);
                 axis.lookupValue("z", norZ);
 
-                this->_planes.push_back(
-                    RayTracer::Plane(pos, math::Vector3D(norX, norY, norZ)));
-                this->_planes.back().setColor(
-                    Color(ColorRGB(colorR, colorG, colorB)));
+                this->_planes.push_back(RayTracer::Plane(math::Point3D(posX, posY, posZ), math::Vector3D(norX, norY, norZ)));
+                this->_planes.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
                 this->_planes.back().setMaterial(this->getMaterial(material));
-                this->_planes.back().getMaterial().setColor(
-                    ColorRGB(colorR, colorG, colorB));
+                this->_planes.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
             }
         }
 

@@ -18,12 +18,13 @@
 
 #include "../include/AMaterials.hpp"
 
-AMaterials::AMaterials(float3D ambient, float3D diffuse, float3D specular, float shininess)
+AMaterials::AMaterials(float3D ambient, float3D diffuse, float3D specular, float shininess, float reflectivity)
 {
     this->ambient = ambient;
     this->diffuse = diffuse;
     this->specular = specular;
     this->shininess = shininess;
+    this->reflectivity = reflectivity;
 }
 
 void AMaterials::setColor(ColorRGB color)

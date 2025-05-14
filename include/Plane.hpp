@@ -11,7 +11,7 @@
 namespace RayTracer {
     class Plane : public AForms {
         public:
-            Plane(double position, math::Vector3D normal);
+            Plane(math::Point3D point, math::Vector3D normal);
             ~Plane();
             bool hits(RayTracer::Ray ray) override;
             bool hitsVerif(RayTracer::Ray ray) override;
@@ -19,8 +19,7 @@ namespace RayTracer {
             math::Point3D getPosition() override;
         protected:
         private:
-            double _position;
-            math::Point3D _center;
+            math::Point3D _point;
             math::Vector3D _normal;
     };
 }
