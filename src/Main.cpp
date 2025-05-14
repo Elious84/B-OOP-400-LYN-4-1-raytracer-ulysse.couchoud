@@ -166,10 +166,14 @@ int main(int argc, char **argv)
     std::vector<RayTracer::RectangleFroms> rectangles = parsing.getRectangleFroms();
     std::vector<RayTracer::Cone> cones = parsing.getCones();
     std::vector<Torch> points = parsing.getLightPoints();
+    std::vector<RayTracer::Cylinder> cylinders = parsing.getCylinders();
 
     std::vector<IForms *> forms;
     for (std::size_t i = 0; i < spheres.size(); i++) {
         forms.push_back(&spheres[i]);
+    }
+    for (std::size_t i = 0; i < cylinders.size(); i++) {
+        forms.push_back(&cylinders[i]);
     }
     for (std::size_t i = 0; i < cones.size(); i++) {
         forms.push_back(&cones[i]);

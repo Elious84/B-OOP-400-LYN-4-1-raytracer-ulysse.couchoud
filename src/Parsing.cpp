@@ -143,6 +143,54 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
             }
         }
 
+        if (primitives.exists("cylinders")) {
+            const libconfig::Setting &cylinders = primitives["cylinders"];
+            for (int i = 0; i < cylinders.getLength(); i++) {
+                const libconfig::Setting &cylinder = cylinders[i];
+
+                // Récupérer le centre
+                double centerX, centerY, centerZ;
+                const libconfig::Setting &center = cylinder["center"];
+                center.lookupValue("x", centerX);
+                center.lookupValue("y", centerY);
+                center.lookupValue("z", centerZ);
+
+                // Récupérer l'axe
+                double axisX, axisY, axisZ;
+                const libconfig::Setting &axis = cylinder["axis"];
+                axis.lookupValue("x", axisX);
+                axis.lookupValue("y", axisY);
+                axis.lookupValue("z", axisZ);
+
+                // Récupérer rayon et hauteur
+                double radius, height;
+                cylinder.lookupValue("radius", radius);
+                cylinder.lookupValue("height", height);
+
+                // Récupérer la couleur
+                int colorR, colorG, colorB;
+                const libconfig::Setting &color = cylinder["color"];
+                color.lookupValue("r", colorR);
+                color.lookupValue("g", colorG);
+                color.lookupValue("b", colorB);
+
+                // Récupérer le matériau
+                std::string material;
+                cylinder.lookupValue("material", material);
+
+                // Créer et configurer le Cylinder
+                this->_cylinders.push_back(RayTracer::Cylinder(
+                    math::Point3D(centerX, centerY, centerZ),
+                    math::Vector3D(axisX, axisY, axisZ), radius, height));
+                this->_cylinders.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
+                this->_cylinders.back().setMaterial(
+                    this->getMaterial(material));
+                this->_cylinders.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
+            }
+        }
+
         // Parse Cones
         if (primitives.exists("cones")) {
             const libconfig::Setting &cones = primitives["cones"];
@@ -326,4 +374,9 @@ std::size_t Parsing::getWinHeight()
 std::size_t Parsing::getWinWidth()
 {
     return this->_winWidth;
+}
+
+std::vector<RayTracer::Cylinder> Parsing::getCylinders() const
+{
+    return this->_cylinders;
 }

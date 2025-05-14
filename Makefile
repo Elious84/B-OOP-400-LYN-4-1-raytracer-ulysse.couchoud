@@ -14,6 +14,7 @@ SRC = ./src/Main.cpp\
 	./src/Rectangle3D.cpp\
 	./src/RectangleForms.cpp\
 	./src/Camera.cpp\
+	./src/Cylinder.cpp\
 	./src/AForms.cpp\
 	./src/Plane.cpp\
 	./src/Color.cpp\

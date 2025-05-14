@@ -11,9 +11,10 @@
 #include "Vector3D.hpp"
 #include "Camera.hpp"
 #include "Sphere.hpp"
+#include "Cylinder.hpp"
 #include "Plane.hpp"
 #include "Cone.hpp"
-#include "RectangleFroms.hpp" 
+#include "RectangleFroms.hpp"
 #include "Torch.hpp"
 #include "AMaterials.hpp"
 #include <libconfig.h++>
@@ -43,6 +44,7 @@ class Parsing {
         std::vector<RayTracer::RectangleFroms> getRectangleFroms() const; // Ajouter la fonction getter
         std::vector<RayTracer::Cone> getCones() const;
         std::vector<Torch> getLightPoints() const;
+        std::vector<RayTracer::Cylinder> getCylinders() const;
         AMaterials getMaterial(std::string material) const;
 
     protected:
@@ -50,6 +52,7 @@ class Parsing {
         std::size_t _winHeight;
         std::size_t _winWidth;
         RayTracer::Camera _cam;
+        std::vector<RayTracer::Cylinder> _cylinders;
         std::string _filename;
         std::vector<RayTracer::Sphere> _spheres;
         std::vector<RayTracer::Plane> _planes;
