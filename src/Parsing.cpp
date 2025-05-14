@@ -19,7 +19,7 @@ Parsing::~Parsing()
 AMaterials Parsing::getMaterial(std::string material) const
 {
     std::transform(material.begin(), material.end(), material.begin(),
-        [](unsigned char c){ return std::tolower(c); });
+        [](unsigned char c) { return std::tolower(c); });
     if (material == "ceramic")
         return AMaterials::Ceramic();
     else if (material == "glass")
@@ -30,7 +30,7 @@ AMaterials Parsing::getMaterial(std::string material) const
         return AMaterials::Plastic();
     else if (material == "rubber")
         return AMaterials::Rubber();
-    else 
+    else
         return AMaterials::Default();
 }
 
@@ -62,11 +62,13 @@ int Parsing::parseCamera(const libconfig::Setting &camera)
         camera.lookupValue("fieldOfView", fieldOfView);
 
         _cam = RayTracer::Camera(math::Point3D(posX, posY, posZ),
-                Rectangle3D(math::Point3D(-1, -1, -1), math::Vector3D((2.0f * width / 1000.0f), 0, 0), math::Vector3D(0, (2.0f * height / 1000.0f), 0)));
+            Rectangle3D(math::Point3D(-1, -1, -1),
+                math::Vector3D((2.0f * width / 1000.0f), 0, 0),
+                math::Vector3D(0, (2.0f * height / 1000.0f), 0)));
         _winHeight = height;
         _winWidth = width;
 
-    } catch(const libconfig::SettingNotFoundException &nfex) {
+    } catch (const libconfig::SettingNotFoundException &nfex) {
         std::cerr << "No 'camera' setting in configuration file." << std::endl;
     }
     return 0;
@@ -84,7 +86,7 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 double posX, posY, posZ, radius;
                 int colorR, colorG, colorB;
                 std::string material;
-                
+
                 sphere.lookupValue("material", material);
 
                 sphere.lookupValue("x", posX);
@@ -97,23 +99,26 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 color.lookupValue("g", colorG);
                 color.lookupValue("b", colorB);
 
-                this->_spheres.push_back(RayTracer::Sphere(math::Point3D(posX, posY, posZ), radius));
-                this->_spheres.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
+                this->_spheres.push_back(RayTracer::Sphere(
+                    math::Point3D(posX, posY, posZ), radius));
+                this->_spheres.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
                 this->_spheres.back().setMaterial(this->getMaterial(material));
-                this->_spheres.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
+                this->_spheres.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
             }
         }
 
         // Parse Planes
         if (primitives.exists("planes")) {
             const libconfig::Setting &planes = primitives["planes"];
-            for (int i = 0; i < planes.getLength(); i++){
+            for (int i = 0; i < planes.getLength(); i++) {
                 const libconfig::Setting &plane = planes[i];
 
                 double norX, norY, norZ, pos;
                 int colorR, colorG, colorB;
                 std::string material;
-                
+
                 plane.lookupValue("material", material);
 
                 const libconfig::Setting &color = plane["color"];
@@ -127,17 +132,20 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 axis.lookupValue("y", norY);
                 axis.lookupValue("z", norZ);
 
-                this->_planes.push_back(RayTracer::Plane(pos, math::Vector3D(norX, norY, norZ)));
-                this->_planes.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
+                this->_planes.push_back(
+                    RayTracer::Plane(pos, math::Vector3D(norX, norY, norZ)));
+                this->_planes.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
                 this->_planes.back().setMaterial(this->getMaterial(material));
-                this->_planes.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
+                this->_planes.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
             }
         }
 
         // Parse Cones
         if (primitives.exists("cones")) {
             const libconfig::Setting &cones = primitives["cones"];
-            for (int i = 0; i < cones.getLength(); i++){
+            for (int i = 0; i < cones.getLength(); i++) {
                 const libconfig::Setting &cone = cones[i];
 
                 double apexX, apexY, apexZ;
@@ -145,7 +153,7 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 double angle, height;
                 int colorR, colorG, colorB;
                 std::string material;
-                
+
                 cone.lookupValue("material", material);
 
                 // Récupérer les coordonnées du sommet
@@ -170,20 +178,70 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 color.lookupValue("b", colorB);
 
                 // Créer et configurer le cône
-                this->_cones.push_back(RayTracer::Cone(
-                    math::Point3D(apexX, apexY, apexZ),
-                    math::Vector3D(axisX, axisY, axisZ),
-                    angle,
-                    height
-                ));
-                this->_cones.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
+                this->_cones.push_back(
+                    RayTracer::Cone(math::Point3D(apexX, apexY, apexZ),
+                        math::Vector3D(axisX, axisY, axisZ), angle, height));
+                this->_cones.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
                 this->_cones.back().setMaterial(this->getMaterial(material));
-                this->_cones.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
+                this->_cones.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
+            }
+        }
+        if (primitives.exists("rectangles")) {
+            const libconfig::Setting &rectangles = primitives["rectangles"];
+            for (int i = 0; i < rectangles.getLength(); i++) {
+                const libconfig::Setting &rectangle = rectangles[i];
+
+                // Récupérer le centre
+                double centerX, centerY, centerZ;
+                const libconfig::Setting &center = rectangle["center"];
+                center.lookupValue("x", centerX);
+                center.lookupValue("y", centerY);
+                center.lookupValue("z", centerZ);
+
+                // Récupérer les dimensions
+                double sizeX, sizeY, sizeZ;
+                const libconfig::Setting &size = rectangle["size"];
+                size.lookupValue("x", sizeX);
+                size.lookupValue("y", sizeY);
+                size.lookupValue("z", sizeZ);
+
+                // Récupérer la rotation
+                double rotX, rotY, rotZ;
+                const libconfig::Setting &rotation = rectangle["rotation"];
+                rotation.lookupValue("x", rotX);
+                rotation.lookupValue("y", rotY);
+                rotation.lookupValue("z", rotZ);
+
+                // Récupérer la couleur
+                int colorR, colorG, colorB;
+                const libconfig::Setting &color = rectangle["color"];
+                color.lookupValue("r", colorR);
+                color.lookupValue("g", colorG);
+                color.lookupValue("b", colorB);
+
+                // Récupérer le matériau
+                std::string material;
+                rectangle.lookupValue("material", material);
+
+                // Créer et configurer le RectangleFroms
+                this->_rectangles.push_back(RayTracer::RectangleFroms(
+                    math::Point3D(centerX, centerY, centerZ),
+                    math::Vector3D(sizeX, sizeY, sizeZ),
+                    math::Vector3D(rotX, rotY, rotZ)));
+                this->_rectangles.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
+                this->_rectangles.back().setMaterial(
+                    this->getMaterial(material));
+                this->_rectangles.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
             }
         }
 
-    } catch(const libconfig::SettingNotFoundException &nfex) {
-        std::cerr << "Error in 'primitives' setting in configuration file: " << nfex.what() << std::endl;
+    } catch (const libconfig::SettingNotFoundException &nfex) {
+        std::cerr << "Error in 'primitives' setting in configuration file: "
+                  << nfex.what() << std::endl;
     }
     return 0;
 }
@@ -204,8 +262,9 @@ int Parsing::parseLights(const libconfig::Setting &lights)
             this->_lightPoints.push_back((math::Point3D(posX, posY, posZ)));
         }
 
-    } catch(const libconfig::SettingNotFoundException &nfex) {
-        std::cerr << "Lights setting invalid in configuration file." << std::endl;
+    } catch (const libconfig::SettingNotFoundException &nfex) {
+        std::cerr << "Lights setting invalid in configuration file."
+                  << std::endl;
     }
     return 0;
 }
@@ -214,11 +273,11 @@ int Parsing::openfile()
 {
     libconfig::Config cfg;
 
-    try{
+    try {
         cfg.readFile(_filename.c_str());
-    } catch(const libconfig::ParseException &pex) {
+    } catch (const libconfig::ParseException &pex) {
         std::cerr << "Parse error at " << pex.getFile() << ":" << pex.getLine()
-            << " - " << pex.getError() << std::endl;
+                  << " - " << pex.getError() << std::endl;
         return EXIT_FAILURE;
     }
 
@@ -246,6 +305,11 @@ std::vector<RayTracer::Plane> Parsing::getPlanes() const
 std::vector<RayTracer::Cone> Parsing::getCones() const
 {
     return this->_cones;
+}
+
+std::vector<RayTracer::RectangleFroms> Parsing::getRectangleFroms() const
+{
+    return this->_rectangles;
 }
 
 std::vector<Torch> Parsing::getLightPoints() const

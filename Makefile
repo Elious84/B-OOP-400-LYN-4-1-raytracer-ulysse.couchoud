@@ -12,6 +12,7 @@ SRC = ./src/Main.cpp\
 	./src/Cone.cpp\
 	./src/Point3D.cpp\
 	./src/Rectangle3D.cpp\
+	./src/RectangleForms.cpp\
 	./src/Camera.cpp\
 	./src/AForms.cpp\
 	./src/Plane.cpp\
@@ -19,7 +20,6 @@ SRC = ./src/Main.cpp\
 	./src/light/Torch.cpp\
 	./src/light/ALight.cpp\
 	./src/AMaterials.cpp\
-	./src/Cylinder.cpp\
     ./src/Parsing.cpp\
 
 OBJ_DIR = build

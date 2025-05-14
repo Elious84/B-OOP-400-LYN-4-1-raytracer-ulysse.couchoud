@@ -13,6 +13,7 @@
 #include "Sphere.hpp"
 #include "Plane.hpp"
 #include "Cone.hpp"
+#include "RectangleFroms.hpp" 
 #include "Torch.hpp"
 #include "AMaterials.hpp"
 #include <libconfig.h++>
@@ -39,6 +40,7 @@ class Parsing {
         RayTracer::Camera getCam() const;
         std::vector<RayTracer::Sphere> getSpheres() const;
         std::vector<RayTracer::Plane> getPlanes() const;
+        std::vector<RayTracer::RectangleFroms> getRectangleFroms() const; // Ajouter la fonction getter
         std::vector<RayTracer::Cone> getCones() const;
         std::vector<Torch> getLightPoints() const;
         AMaterials getMaterial(std::string material) const;
@@ -52,5 +54,6 @@ class Parsing {
         std::vector<RayTracer::Sphere> _spheres;
         std::vector<RayTracer::Plane> _planes;
         std::vector<RayTracer::Cone> _cones;
+        std::vector<RayTracer::RectangleFroms> _rectangles;
         std::vector<Torch> _lightPoints;
 };

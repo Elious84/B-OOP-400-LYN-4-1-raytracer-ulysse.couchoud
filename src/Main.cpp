@@ -11,12 +11,11 @@
 #include "../include/Sphere.hpp"
 #include "../include/Ray.hpp"
 #include "../include/Camera.hpp"
-#include "../include/Rectangle3D.hpp"
+#include "../include/RectangleFroms.hpp"
 #include "../include/Torch.hpp"
 #include "../include/Plane.hpp"
 #include "../include/Cone.hpp"
 #include "../include/Parsing.hpp"
-#include "../include/Cylinder.hpp"
 
 void printHelp()
 {
@@ -94,13 +93,9 @@ int main(int argc, char **argv)
 
     std::vector<RayTracer::Sphere> spheres = parsing.getSpheres();
     std::vector<RayTracer::Plane> planes = parsing.getPlanes();
+    std::vector<RayTracer::RectangleFroms> rectangles = parsing.getRectangleFroms();
     std::vector<RayTracer::Cone> cones = parsing.getCones();
     std::vector<Torch> points = parsing.getLightPoints();
-
-    RayTracer::Cylinder cylinder(math::Point3D(0.4, -0.5, -1.0), 0.2, 0.3);
-    cylinder.setColor(Color(ColorRGB(255, 255, 0)));
-    cylinder.setMaterial(AMaterials::Ceramic());
-    cylinder.getMaterial().setColor(ColorRGB(255, 255, 0));
 
     std::vector<IForms *> forms;
     for (std::size_t i = 0; i < spheres.size(); i++) {
@@ -109,11 +104,12 @@ int main(int argc, char **argv)
     for (std::size_t i = 0; i < cones.size(); i++) {
         forms.push_back(&cones[i]);
     }
+    for (std::size_t i = 0; i < rectangles.size(); i++) {
+        forms.push_back(&rectangles[i]);
+    }
     for (std::size_t i = 0; i < planes.size(); i++) {
         forms.push_back(&planes[i]);
     }
-    forms.push_back(&cylinder);
-
     std::cout << "P3\n" << parsing.getWinWidth() << " " << parsing.getWinHeight() << "\n255\n";
     for (std::size_t y = 0; y < parsing.getWinHeight(); y++) {
         for (std::size_t x = 0; x < parsing.getWinWidth(); x++) {
