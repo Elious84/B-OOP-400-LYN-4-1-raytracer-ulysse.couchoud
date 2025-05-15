@@ -11,6 +11,7 @@
 #include "Vector3D.hpp"
 #include "Camera.hpp"
 #include "Sphere.hpp"
+#include "InfiniteCylinder.hpp"
 #include "Cylinder.hpp"
 #include "Plane.hpp"
 #include "Cone.hpp"
@@ -45,6 +46,7 @@ class Parsing {
         std::vector<RayTracer::RectangleFroms> getRectangleFroms() const;
         std::vector<RayTracer::Cone> getCones() const;
         std::vector<RayTracer::InfiniteCone> getInfiniteCones() const;
+        std::vector<RayTracer::InfiniteCylinder> getInfiniteCylinders() const;
         std::vector<Torch> getLightPoints() const;
         std::vector<RayTracer::Cylinder> getCylinders() const;
         AMaterials getMaterial(std::string material) const;
@@ -61,5 +63,6 @@ class Parsing {
         std::vector<RayTracer::InfiniteCone> _infiniteCones;
         std::vector<RayTracer::Cone> _cones;
         std::vector<RayTracer::RectangleFroms> _rectangles;
+        std::vector<RayTracer::InfiniteCylinder> _infiniteCylinders;
         std::vector<Torch> _lightPoints;
 };

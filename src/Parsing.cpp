@@ -282,44 +282,79 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                     ColorRGB(colorR, colorG, colorB));
             }
         }
+        if (primitives.exists("infinite_cylinders")) {
+            const libconfig::Setting &infiniteCylinders =
+                primitives["infinite_cylinders"];
+            for (int i = 0; i < infiniteCylinders.getLength(); i++) {
+                const libconfig::Setting &cylinder = infiniteCylinders[i];
+
+                double centerX, centerY, centerZ;
+                double axisX, axisY, axisZ;
+                double radius;
+                int colorR, colorG, colorB;
+                std::string material;
+
+                cylinder.lookupValue("material", material);
+
+                cylinder.lookupValue("center_x", centerX);
+                cylinder.lookupValue("center_y", centerY);
+                cylinder.lookupValue("center_z", centerZ);
+
+                const libconfig::Setting &axis = cylinder["axis"];
+                axis.lookupValue("x", axisX);
+                axis.lookupValue("y", axisY);
+                axis.lookupValue("z", axisZ);
+
+                cylinder.lookupValue("radius", radius);
+
+                const libconfig::Setting &color = cylinder["color"];
+                color.lookupValue("r", colorR);
+                color.lookupValue("g", colorG);
+                color.lookupValue("b", colorB);
+
+                this->_infiniteCylinders.push_back(RayTracer::InfiniteCylinder(
+                    math::Point3D(centerX, centerY, centerZ),
+                    math::Vector3D(axisX, axisY, axisZ), radius));
+                this->_infiniteCylinders.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
+                this->_infiniteCylinders.back().setMaterial(
+                    this->getMaterial(material));
+                this->_infiniteCylinders.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
+            }
+        }
         if (primitives.exists("rectangles")) {
             const libconfig::Setting &rectangles = primitives["rectangles"];
             for (int i = 0; i < rectangles.getLength(); i++) {
                 const libconfig::Setting &rectangle = rectangles[i];
 
-                // Récupérer le centre
                 double centerX, centerY, centerZ;
                 const libconfig::Setting &center = rectangle["center"];
                 center.lookupValue("x", centerX);
                 center.lookupValue("y", centerY);
                 center.lookupValue("z", centerZ);
 
-                // Récupérer les dimensions
                 double sizeX, sizeY, sizeZ;
                 const libconfig::Setting &size = rectangle["size"];
                 size.lookupValue("x", sizeX);
                 size.lookupValue("y", sizeY);
                 size.lookupValue("z", sizeZ);
 
-                // Récupérer la rotation
                 double rotX, rotY, rotZ;
                 const libconfig::Setting &rotation = rectangle["rotation"];
                 rotation.lookupValue("x", rotX);
                 rotation.lookupValue("y", rotY);
                 rotation.lookupValue("z", rotZ);
 
-                // Récupérer la couleur
                 int colorR, colorG, colorB;
                 const libconfig::Setting &color = rectangle["color"];
                 color.lookupValue("r", colorR);
                 color.lookupValue("g", colorG);
                 color.lookupValue("b", colorB);
 
-                // Récupérer le matériau
                 std::string material;
                 rectangle.lookupValue("material", material);
 
-                // Créer et configurer le RectangleFroms
                 this->_rectangles.push_back(RayTracer::RectangleFroms(
                     math::Point3D(centerX, centerY, centerZ),
                     math::Vector3D(sizeX, sizeY, sizeZ),
@@ -414,6 +449,11 @@ std::vector<Torch> Parsing::getLightPoints() const
 std::size_t Parsing::getWinHeight()
 {
     return this->_winHeight;
+}
+
+std::vector<RayTracer::InfiniteCylinder> Parsing::getInfiniteCylinders() const
+{
+    return this->_infiniteCylinders;
 }
 
 std::size_t Parsing::getWinWidth()
