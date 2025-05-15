@@ -383,12 +383,26 @@ int Parsing::parseLights(const libconfig::Setting &lights)
             const libconfig::Setting &point = points[i];
 
             double posX, posY, posZ;
+            const libconfig::Setting &position = point["position"];
+            position.lookupValue("x", posX);
+            position.lookupValue("y", posY);
+            position.lookupValue("z", posZ);
 
-            point.lookupValue("x", posX);
-            point.lookupValue("y", posY);
-            point.lookupValue("z", posZ);
+            int colorR, colorG, colorB;
+            const libconfig::Setting &color = point["color"];
+            color.lookupValue("r", colorR);
+            color.lookupValue("g", colorG);
+            color.lookupValue("b", colorB);
 
-            this->_lightPoints.push_back((math::Point3D(posX, posY, posZ)));
+            double intensity;
+            point.lookupValue("intensity", intensity);
+
+            this->_lightPoints.push_back(Torch((math::Point3D(posX, posY, posZ)), Color(ColorRGB(colorR, colorG, colorB)), intensity));
+            double ambient, diffuse;
+            lights.lookupValue("ambient", ambient);
+            lights.lookupValue("diffuse", diffuse);
+            this->_lightPoints.back().setAmbient(ambient);
+            this->_lightPoints.back().setDiffuse(diffuse);
         }
 
     } catch (const libconfig::SettingNotFoundException &nfex) {

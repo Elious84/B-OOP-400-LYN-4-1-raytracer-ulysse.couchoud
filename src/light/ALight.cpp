@@ -20,6 +20,8 @@
 ALight::ALight(math::Point3D position, Color color, double intensity)
     : position(position), color(color), intensity(intensity)
 {
+    ambient = 0.4f;
+    diffuse = 0.8f;
 }
 
 // Setters implementation
@@ -74,11 +76,33 @@ Color ALight::calculatePhong(const math::Point3D& intersection,
     Color specular = color * material.getSpecular() * (spec * intensity);
 
     // Ambient last (darker red in shadows)
-    Color ambient = color * material.getAmbient() * (intensity * 0.4);
+    Color ambient = color * material.getAmbient() * (intensity * getAmbient());
 
     // Combine with distance attenuation
     double attenuation = 1.0 / (1.0 + 0.09 * distance + 0.032 * distance * distance);
 
     // Add components in correct order for red-to-shadow gradient
-    return (diffuse + specular * 0.8) * attenuation + ambient;
+    return (diffuse + specular * getDiffuse()) * attenuation + ambient;
+}
+
+// Setters for ambient and diffuse
+void ALight::setAmbient(float amb)
+{
+    ambient = amb;
+}
+
+void ALight::setDiffuse(float diff)
+{
+    diffuse = diff;
+}
+
+// Getters for ambient and diffuse
+float ALight::getAmbient() const
+{
+    return ambient;
+}
+
+float ALight::getDiffuse() const
+{
+    return diffuse;
 }

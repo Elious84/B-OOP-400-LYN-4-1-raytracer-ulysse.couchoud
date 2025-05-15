@@ -12,7 +12,7 @@
 class Torch : public ALight
 {
     public:
-        Torch(math::Point3D origin);
+        Torch(math::Point3D origin, Color color = Color(ColorRGB(255, 255, 255)), double intensity = 1.0);
         ~Torch();
 
         void setOrigin(math::Point3D ori);

@@ -7,7 +7,7 @@
 
 #include "../../include/Torch.hpp"
 
-Torch::Torch(math::Point3D origin) : ALight(origin), _origin(origin)
+Torch::Torch(math::Point3D origin, Color color, double intensity) : ALight(origin, color, intensity), _origin(origin)
 {
 }
 

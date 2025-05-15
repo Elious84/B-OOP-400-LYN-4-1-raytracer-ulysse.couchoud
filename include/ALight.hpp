@@ -28,6 +28,8 @@ class ALight : public ILight {
         math::Point3D position;
         Color color;
         double intensity;
+        float ambient;
+        float diffuse;
 
     public:
         ALight(math::Point3D position = math::Point3D(0, 0, 0),
@@ -39,11 +41,15 @@ class ALight : public ILight {
         void setPosition(const math::Point3D& pos);
         void setColor(const Color& col);
         void setIntensity(double intens);
+        void setAmbient(float amb);
+        void setDiffuse(float diff);
 
         // Getters
         math::Point3D getPosition() const;
         Color getColor() const;
         double getIntensity() const;
+        float getAmbient() const;
+        float getDiffuse() const;
 
         // Add the missing method
         virtual double intensity_level(math::Point3D &intersection, math::Vector3D incidence) override = 0;
