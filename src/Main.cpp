@@ -172,37 +172,22 @@ int main(int argc, char **argv)
     std::vector<RayTracer::Cylinder> cylinders = parsing.getCylinders();
     std::vector<RayTracer::InfiniteCone> infiniteCones = parsing.getInfiniteCones();
 
-    std::vector<IForms *> forms;
-    for (std::size_t i = 0; i < spheres.size(); i++) {
-        forms.push_back(&spheres[i]);
-    }
-    for (std::size_t i = 0; i < cylinders.size(); i++) {
-        forms.push_back(&cylinders[i]);
-    }
-    for (std::size_t i = 0; i < infiniteCylinders.size(); i++) {
-        forms.push_back(&infiniteCylinders[i]);
-    }
-    for (std::size_t i = 0; i < infiniteCones.size(); i++) {
-        forms.push_back(&infiniteCones[i]);
-    }
-    for (std::size_t i = 0; i < cones.size(); i++) {
-        forms.push_back(&cones[i]);
-    }
-    for (std::size_t i = 0; i < rectangles.size(); i++) {
-        forms.push_back(&rectangles[i]);
-    }
-    for (std::size_t i = 0; i < planes.size(); i++) {
-        forms.push_back(&planes[i]);
-    }
-    std::cout << "P3\n" << parsing.getWinWidth() << " " << parsing.getWinHeight() << "\n255\n";
-    for (std::size_t y = 0; y < parsing.getWinHeight(); y++) {
-        for (std::size_t x = 0; x < parsing.getWinWidth(); x++) {
-            double u = static_cast<double>(x) / parsing.getWinWidth();
-            double v = static_cast<double>(y) / parsing.getWinHeight();
-            RayTracer::Ray cam_r = parsing.getCam().ray(u, v);
+    std::vector<IForms*> allForms;
+    for (auto& sphere : spheres) allForms.push_back(&sphere);
+    for (auto& plane : planes) allForms.push_back(&plane);
+    for (auto& rectangle : rectangles) allForms.push_back(&rectangle);
+    for (auto& cone : cones) allForms.push_back(&cone);
+    for (auto& cylinder : infiniteCylinders) allForms.push_back(&cylinder);
 
-            math::Vector3D pixelColor = traceRay(cam_r, forms, parsing.getCam().origin, points);
-            write_color(pixelColor);
+    std::cout << "P3\n" << parsing.getWinWidth() << " " << parsing.getWinHeight() << "\n255\n";
+    for (size_t y = 0; y < parsing.getWinHeight(); y++) {
+        for (size_t x = 0; x < parsing.getWinWidth(); x++) {
+            double u = double(x) / parsing.getWinWidth();
+            double v = double(y) / parsing.getWinHeight();
+            RayTracer::Ray ray = parsing.getCam().ray(u, v);
+            math::Vector3D color = traceRay(ray, allForms, parsing.getCam().origin, points);
+
+            write_color(color);
         }
     }
     return 0;

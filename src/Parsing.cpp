@@ -20,18 +20,13 @@ AMaterials Parsing::getMaterial(std::string material) const
 {
     std::transform(material.begin(), material.end(), material.begin(),
         [](unsigned char c) { return std::tolower(c); });
-    if (material == "ceramic")
-        return AMaterials::Ceramic();
-    else if (material == "glass")
-        return AMaterials::Glass();
-    else if (material == "metal")
-        return AMaterials::Metal();
-    else if (material == "plastic")
-        return AMaterials::Plastic();
-    else if (material == "rubber")
-        return AMaterials::Rubber();
-    else
+    //printf("Material: %s\n", material.c_str());
+    if (_materials.find(material) != _materials.end())
+        return _materials.at(material);
+    else {
+        //printf("Material not found: %s\n", material.c_str());
         return AMaterials::Default();
+    }
 }
 
 int Parsing::parseCamera(const libconfig::Setting &camera)
@@ -412,6 +407,52 @@ int Parsing::parseLights(const libconfig::Setting &lights)
     return 0;
 }
 
+int Parsing::parseMaterials(const libconfig::Setting &materials)
+{
+    try {
+        const libconfig::Setting &all = materials["all"];
+        for (int i = 0; i < all.getLength(); ++i) {
+            const libconfig::Setting &mat = all[i];
+
+            std::string name;
+            mat.lookupValue("name", name);
+            const libconfig::Setting &ambient = mat["ambient"];
+            const libconfig::Setting &diffuse = mat["diffuse"];
+            const libconfig::Setting &specular = mat["specular"];
+
+            double ambientR, ambientG, ambientB;
+            ambient.lookupValue("r", ambientR);
+            ambient.lookupValue("g", ambientG);
+            ambient.lookupValue("b", ambientB);
+
+            double diffuseR, diffuseG, diffuseB;
+            diffuse.lookupValue("r", diffuseR);
+            diffuse.lookupValue("g", diffuseG);
+            diffuse.lookupValue("b", diffuseB);
+
+            double specularR, specularG, specularB;
+            specular.lookupValue("r", specularR);
+            specular.lookupValue("g", specularG);
+            specular.lookupValue("b", specularB);
+
+            double shininess, reflectivity;
+            mat.lookupValue("shininess", shininess);
+            mat.lookupValue("reflection", reflectivity);
+
+            _materials[name] = AMaterials(
+                float3D(ambientR, ambientG, ambientB),
+                float3D(diffuseR, diffuseG, diffuseB),
+                float3D(specularR, specularG, specularB),
+                shininess, reflectivity);
+        }
+
+    } catch (const libconfig::SettingNotFoundException &nfex) {
+        std::cerr << "Materials setting invalid in configuration file."
+                  << std::endl;
+    }
+    return 0;
+}
+
 int Parsing::openfile()
 {
     libconfig::Config cfg;
@@ -425,6 +466,7 @@ int Parsing::openfile()
     }
 
     this->parseCamera(cfg.lookup("camera"));
+    this->parseMaterials(cfg.lookup("materials"));
     this->parsePrimitives(cfg.lookup("primitives"));
     this->parseLights(cfg.lookup("lights"));
     return 0;

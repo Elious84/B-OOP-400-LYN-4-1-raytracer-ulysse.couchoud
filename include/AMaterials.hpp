@@ -61,55 +61,6 @@ class AMaterials : public IMaterials
         void setSpecular(float r, float g, float b) { specular = {r, g, b}; }
 
         // Classic predefined materials
-    static AMaterials Glass() {
-        return AMaterials(
-            {0.1f, 0.1f, 0.1f},         // ambient (very low)
-            {0.1f, 0.1f, 0.1f},         // diffuse (transparent)
-            {0.9f, 0.9f, 0.9f},         // specular (high reflectivity)
-            128.0f,                      // shininess (very sharp highlights)
-            0.8f                         // reflectivity (highly reflective)
-        );
-    }
-
-    static AMaterials Metal() {
-        return AMaterials(
-            {0.25f, 0.25f, 0.25f},      // ambient
-            {0.4f, 0.4f, 0.4f},         // diffuse (silver-gray)
-            {0.774f, 0.774f, 0.774f},   // specular (high reflectivity)
-            76.8f,                       // shininess (sharp highlights)
-            0.7f                         // reflectivity (very reflective)
-        );
-    }
-
-    static AMaterials Plastic() {
-        return AMaterials(
-            {0.1f, 0.1f, 0.1f},         // ambient
-            {0.55f, 0.55f, 0.55f},      // diffuse
-            {0.7f, 0.7f, 0.7f},         // specular (medium reflectivity)
-            32.0f,                       // shininess (moderate highlights)
-            0.3f                         // reflectivity (low reflectivity)
-        );
-    }
-
-    static AMaterials Rubber() {
-        return AMaterials(
-            {0.02f, 0.02f, 0.02f},      // ambient
-            {0.5f, 0.5f, 0.5f},         // diffuse
-            {0.1f, 0.1f, 0.1f},         // specular (low reflectivity)
-            10.0f,                       // shininess (diffuse highlights)
-            0.1f                         // reflectivity (very low reflectivity)
-        );
-    }
-
-    static AMaterials Ceramic() {
-        return AMaterials(
-            {0.2f, 0.2f, 0.2f},         // ambient
-            {0.8f, 0.8f, 0.8f},         // diffuse (bright)
-            {0.5f, 0.5f, 0.5f},         // specular (medium reflectivity)
-            76.8f,                       // shininess (sharp highlights)
-            0.5f                         // reflectivity (medium reflectivity)
-        );
-    }
 
     static AMaterials Default() {
         return AMaterials(

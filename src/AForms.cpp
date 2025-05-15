@@ -17,7 +17,7 @@
 
 #include "../include/AForms.hpp"
 
-AForms::AForms() : intersection(), color(), material(AMaterials::Ceramic())
+AForms::AForms() : intersection(), color(), material(AMaterials::Default())
 {
 }
 

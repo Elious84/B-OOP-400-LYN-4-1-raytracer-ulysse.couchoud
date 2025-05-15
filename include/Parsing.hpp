@@ -21,7 +21,8 @@
 #include "AMaterials.hpp"
 #include <libconfig.h++>
 
-class Parsing {
+class Parsing
+{
     public:
         Parsing(std::string filename);
         ~Parsing();
@@ -36,6 +37,7 @@ class Parsing {
         //         std::string _errorMsg;
         // };
         int parseCamera(const libconfig::Setting &camera);
+        int parseMaterials(const libconfig::Setting &materials);
         int parsePrimitives(const libconfig::Setting &primitives);
         int parseLights(const libconfig::Setting &lights);
         std::size_t getWinHeight();
@@ -58,6 +60,7 @@ class Parsing {
         RayTracer::Camera _cam;
         std::vector<RayTracer::Cylinder> _cylinders;
         std::string _filename;
+        std::map<std::string, AMaterials> _materials;
         std::vector<RayTracer::Sphere> _spheres;
         std::vector<RayTracer::Plane> _planes;
         std::vector<RayTracer::InfiniteCone> _infiniteCones;
