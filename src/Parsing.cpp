@@ -112,7 +112,7 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
         // Parse Planes
         if (primitives.exists("planes")) {
             const libconfig::Setting &planes = primitives["planes"];
-            for (int i = 0; i < planes.getLength(); i++){
+            for (int i = 0; i < planes.getLength(); i++) {
                 const libconfig::Setting &plane = planes[i];
 
                 double norX, norY, norZ, posX, posY, posZ;
@@ -136,10 +136,14 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 axis.lookupValue("y", norY);
                 axis.lookupValue("z", norZ);
 
-                this->_planes.push_back(RayTracer::Plane(math::Point3D(posX, posY, posZ), math::Vector3D(norX, norY, norZ)));
-                this->_planes.back().setColor(Color(ColorRGB(colorR, colorG, colorB)));
+                this->_planes.push_back(
+                    RayTracer::Plane(math::Point3D(posX, posY, posZ),
+                        math::Vector3D(norX, norY, norZ)));
+                this->_planes.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
                 this->_planes.back().setMaterial(this->getMaterial(material));
-                this->_planes.back().getMaterial().setColor(ColorRGB(colorR, colorG, colorB));
+                this->_planes.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
             }
         }
 
@@ -234,6 +238,47 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                     Color(ColorRGB(colorR, colorG, colorB)));
                 this->_cones.back().setMaterial(this->getMaterial(material));
                 this->_cones.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
+            }
+        }
+        if (primitives.exists("infinite_cones")) {
+            const libconfig::Setting &infiniteCones =
+                primitives["infinite_cones"];
+            for (int i = 0; i < infiniteCones.getLength(); i++) {
+                const libconfig::Setting &cone = infiniteCones[i];
+
+                double apexX, apexY, apexZ;
+                double axisX, axisY, axisZ;
+                double angle;
+                int colorR, colorG, colorB;
+                std::string material;
+
+                cone.lookupValue("material", material);
+
+                cone.lookupValue("apex_x", apexX);
+                cone.lookupValue("apex_y", apexY);
+                cone.lookupValue("apex_z", apexZ);
+
+                const libconfig::Setting &axis = cone["axis"];
+                axis.lookupValue("x", axisX);
+                axis.lookupValue("y", axisY);
+                axis.lookupValue("z", axisZ);
+
+                cone.lookupValue("angle", angle);
+
+                const libconfig::Setting &color = cone["color"];
+                color.lookupValue("r", colorR);
+                color.lookupValue("g", colorG);
+                color.lookupValue("b", colorB);
+
+                this->_infiniteCones.push_back(
+                    RayTracer::InfiniteCone(math::Point3D(apexX, apexY, apexZ),
+                        math::Vector3D(axisX, axisY, axisZ), angle));
+                this->_infiniteCones.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
+                this->_infiniteCones.back().setMaterial(
+                    this->getMaterial(material));
+                this->_infiniteCones.back().getMaterial().setColor(
                     ColorRGB(colorR, colorG, colorB));
             }
         }
@@ -379,4 +424,9 @@ std::size_t Parsing::getWinWidth()
 std::vector<RayTracer::Cylinder> Parsing::getCylinders() const
 {
     return this->_cylinders;
+}
+
+std::vector<RayTracer::InfiniteCone> Parsing::getInfiniteCones() const
+{
+    return this->_infiniteCones;
 }

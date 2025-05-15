@@ -13,6 +13,7 @@ SRC = ./src/Main.cpp\
 	./src/Point3D.cpp\
 	./src/Rectangle3D.cpp\
 	./src/RectangleForms.cpp\
+	./src/InfiniteCone.cpp\
 	./src/Camera.cpp\
 	./src/Cylinder.cpp\
 	./src/AForms.cpp\

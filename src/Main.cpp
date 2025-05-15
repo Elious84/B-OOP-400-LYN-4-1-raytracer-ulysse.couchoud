@@ -14,6 +14,7 @@
 #include "../include/RectangleFroms.hpp"
 #include "../include/Torch.hpp"
 #include "../include/Plane.hpp"
+#include "../include/InfiniteCone.hpp"
 #include "../include/Cone.hpp"
 #include "../include/Parsing.hpp"
 
@@ -167,6 +168,7 @@ int main(int argc, char **argv)
     std::vector<RayTracer::Cone> cones = parsing.getCones();
     std::vector<Torch> points = parsing.getLightPoints();
     std::vector<RayTracer::Cylinder> cylinders = parsing.getCylinders();
+    std::vector<RayTracer::InfiniteCone> infiniteCones = parsing.getInfiniteCones();
 
     std::vector<IForms *> forms;
     for (std::size_t i = 0; i < spheres.size(); i++) {
@@ -174,6 +176,9 @@ int main(int argc, char **argv)
     }
     for (std::size_t i = 0; i < cylinders.size(); i++) {
         forms.push_back(&cylinders[i]);
+    }
+    for (std::size_t i = 0; i < infiniteCones.size(); i++) {
+        forms.push_back(&infiniteCones[i]);
     }
     for (std::size_t i = 0; i < cones.size(); i++) {
         forms.push_back(&cones[i]);

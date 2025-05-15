@@ -16,6 +16,7 @@
 #include "Cone.hpp"
 #include "RectangleFroms.hpp"
 #include "Torch.hpp"
+#include "InfiniteCone.hpp"
 #include "AMaterials.hpp"
 #include <libconfig.h++>
 
@@ -41,8 +42,9 @@ class Parsing {
         RayTracer::Camera getCam() const;
         std::vector<RayTracer::Sphere> getSpheres() const;
         std::vector<RayTracer::Plane> getPlanes() const;
-        std::vector<RayTracer::RectangleFroms> getRectangleFroms() const; // Ajouter la fonction getter
+        std::vector<RayTracer::RectangleFroms> getRectangleFroms() const;
         std::vector<RayTracer::Cone> getCones() const;
+        std::vector<RayTracer::InfiniteCone> getInfiniteCones() const;
         std::vector<Torch> getLightPoints() const;
         std::vector<RayTracer::Cylinder> getCylinders() const;
         AMaterials getMaterial(std::string material) const;
@@ -56,6 +58,7 @@ class Parsing {
         std::string _filename;
         std::vector<RayTracer::Sphere> _spheres;
         std::vector<RayTracer::Plane> _planes;
+        std::vector<RayTracer::InfiniteCone> _infiniteCones;
         std::vector<RayTracer::Cone> _cones;
         std::vector<RayTracer::RectangleFroms> _rectangles;
         std::vector<Torch> _lightPoints;
