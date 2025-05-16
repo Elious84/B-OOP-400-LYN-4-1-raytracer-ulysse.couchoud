@@ -19,6 +19,7 @@
 #include "Torch.hpp"
 #include "InfiniteCone.hpp"
 #include "AMaterials.hpp"
+#include "TriangularPrism.hpp"
 #include <libconfig.h++>
 
 class Parsing
@@ -39,6 +40,7 @@ class Parsing
         std::vector<RayTracer::Plane> getPlanes() const;
         std::vector<RayTracer::RectangleFroms> getRectangleFroms() const;
         std::vector<RayTracer::Cone> getCones() const;
+        std::vector<RayTracer::TriangularPrism> getTriangularPrisms() const;
         std::vector<RayTracer::InfiniteCone> getInfiniteCones() const;
         std::vector<RayTracer::InfiniteCylinder> getInfiniteCylinders() const;
         std::vector<Torch> getLightPoints() const;
@@ -59,5 +61,6 @@ class Parsing
         std::vector<RayTracer::Cone> _cones;
         std::vector<RayTracer::RectangleFroms> _rectangles;
         std::vector<RayTracer::InfiniteCylinder> _infiniteCylinders;
+        std::vector<RayTracer::TriangularPrism> _triangularPrisms;
         std::vector<Torch> _lightPoints;
 };

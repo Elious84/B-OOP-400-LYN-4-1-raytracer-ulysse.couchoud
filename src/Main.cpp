@@ -15,6 +15,7 @@
 #include "../include/Torch.hpp"
 #include "../include/Plane.hpp"
 #include "../include/InfiniteCone.hpp"
+#include "../include/TriangularPrism.hpp"
 #include "../include/Cone.hpp"
 #include "../include/InfiniteCylinder.hpp"
 #include "../include/Parsing.hpp"
@@ -149,6 +150,7 @@ int main(int argc, char **argv)
     std::vector<RayTracer::InfiniteCylinder> infiniteCylinders = parsing.getInfiniteCylinders();
     std::vector<RayTracer::Cylinder> cylinders = parsing.getCylinders();
     std::vector<RayTracer::InfiniteCone> infiniteCones = parsing.getInfiniteCones();
+    std::vector<RayTracer::TriangularPrism> triangularPrisms = parsing.getTriangularPrisms();
 
     std::vector<IForms*> allForms;
     for (auto& sphere : spheres) allForms.push_back(&sphere);
@@ -156,6 +158,7 @@ int main(int argc, char **argv)
     for (auto& rectangle : rectangles) allForms.push_back(&rectangle);
     for (auto& cone : cones) allForms.push_back(&cone);
     for (auto& cylinder : infiniteCylinders) allForms.push_back(&cylinder);
+    for (auto& prism : triangularPrisms) allForms.push_back(&prism);
 
     std::cout << "P3\n" << parsing.getWinWidth() << " " << parsing.getWinHeight() << "\n255\n";
     for (size_t y = 0; y < parsing.getWinHeight(); y++) {

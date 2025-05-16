@@ -217,6 +217,51 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                     ColorRGB(colorR, colorG, colorB));
             }
         }
+        if (primitives.exists("triangular_prisms")) {
+            const libconfig::Setting &triangularPrisms =
+                primitives["triangular_prisms"];
+            for (int i = 0; i < triangularPrisms.getLength(); i++) {
+                const libconfig::Setting &prism = triangularPrisms[i];
+
+                double centerX, centerY, centerZ;
+                const libconfig::Setting &center = prism["center"];
+                center.lookupValue("x", centerX);
+                center.lookupValue("y", centerY);
+                center.lookupValue("z", centerZ);
+
+                double sizeX, sizeY, sizeZ;
+                const libconfig::Setting &size = prism["size"];
+                size.lookupValue("x", sizeX);
+                size.lookupValue("y", sizeY);
+                size.lookupValue("z", sizeZ);
+
+                double rotX, rotY, rotZ;
+                const libconfig::Setting &rotation = prism["rotation"];
+                rotation.lookupValue("x", rotX);
+                rotation.lookupValue("y", rotY);
+                rotation.lookupValue("z", rotZ);
+
+                int colorR, colorG, colorB;
+                const libconfig::Setting &color = prism["color"];
+                color.lookupValue("r", colorR);
+                color.lookupValue("g", colorG);
+                color.lookupValue("b", colorB);
+
+                std::string material;
+                prism.lookupValue("material", material);
+
+                this->_triangularPrisms.push_back(RayTracer::TriangularPrism(
+                    math::Point3D(centerX, centerY, centerZ),
+                    math::Vector3D(sizeX, sizeY, sizeZ),
+                    math::Vector3D(rotX, rotY, rotZ)));
+                this->_triangularPrisms.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
+                this->_triangularPrisms.back().setMaterial(
+                    this->getMaterial(material));
+                this->_triangularPrisms.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
+            }
+        }
         if (primitives.exists("infinite_cones")) {
             const libconfig::Setting &infiniteCones =
                 primitives["infinite_cones"];
@@ -373,7 +418,9 @@ int Parsing::parseLights(const libconfig::Setting &lights)
             double intensity;
             point.lookupValue("intensity", intensity);
 
-            this->_lightPoints.push_back(Torch((math::Point3D(posX, posY, posZ)), Color(ColorRGB(colorR, colorG, colorB)), intensity));
+            this->_lightPoints.push_back(
+                Torch((math::Point3D(posX, posY, posZ)),
+                    Color(ColorRGB(colorR, colorG, colorB)), intensity));
             double ambient, diffuse;
             lights.lookupValue("ambient", ambient);
             lights.lookupValue("diffuse", diffuse);
@@ -420,11 +467,11 @@ int Parsing::parseMaterials(const libconfig::Setting &materials)
             mat.lookupValue("shininess", shininess);
             mat.lookupValue("reflection", reflectivity);
 
-            _materials[name] = AMaterials(
-                float3D(ambientR, ambientG, ambientB),
-                float3D(diffuseR, diffuseG, diffuseB),
-                float3D(specularR, specularG, specularB),
-                shininess, reflectivity);
+            _materials[name] =
+                AMaterials(float3D(ambientR, ambientG, ambientB),
+                    float3D(diffuseR, diffuseG, diffuseB),
+                    float3D(specularR, specularG, specularB), shininess,
+                    reflectivity);
         }
 
     } catch (const libconfig::SettingNotFoundException &nfex) {
@@ -506,4 +553,9 @@ std::vector<RayTracer::Cylinder> Parsing::getCylinders() const
 std::vector<RayTracer::InfiniteCone> Parsing::getInfiniteCones() const
 {
     return this->_infiniteCones;
+}
+
+std::vector<RayTracer::TriangularPrism> Parsing::getTriangularPrisms() const
+{
+    return this->_triangularPrisms;
 }
