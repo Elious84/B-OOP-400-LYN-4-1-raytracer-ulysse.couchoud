@@ -29,8 +29,8 @@ namespace RayTracer {
             math::Vector3D _axis;
             double _angle;
             double _cosSquaredAngle;
-            bool _hitPositiveCone; // Pour savoir quel cône a été touché (positif ou négatif)
+            bool _hitPositiveCone;
     };
 }
 
-#endif /* !INFINITE_CONE_HPP_ */
+#endif

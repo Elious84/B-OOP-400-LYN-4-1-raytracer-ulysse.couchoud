@@ -24,7 +24,6 @@ ALight::ALight(math::Point3D position, Color color, double intensity)
     diffuse = 0.8f;
 }
 
-// Setters implementation
 void ALight::setPosition(const math::Point3D& pos)
 {
     position = pos;
@@ -40,7 +39,16 @@ void ALight::setIntensity(double intens)
     intensity = intens;
 }
 
-// Getters implementation
+void ALight::setAmbient(float amb)
+{
+    ambient = amb;
+}
+
+void ALight::setDiffuse(float diff)
+{
+    diffuse = diff;
+}
+
 math::Point3D ALight::getPosition() const
 {
     return position;
@@ -56,47 +64,6 @@ double ALight::getIntensity() const
     return intensity;
 }
 
-Color ALight::calculatePhong(const math::Point3D& intersection,
-                           const math::Vector3D& normal,
-                           const math::Vector3D& viewDir,
-                           const AMaterials& material)
-{
-    // Calculate light direction
-    math::Vector3D lightDir = (position - intersection);
-    double distance = lightDir.length();
-    lightDir = lightDir * (1.0 / distance);
-
-    // Diffuse component first (main red color)
-    double diff = std::max(normal.dot(lightDir), 0.0);
-    Color diffuse = color * material.getDiffuse() * (diff * intensity);
-
-    // Specular component (white highlights)
-    math::Vector3D reflection = lightDir - normal * (2.0 * normal.dot(lightDir));
-    double spec = std::pow(std::max(viewDir.dot(reflection), 0.0), material.getShininess());
-    Color specular = color * material.getSpecular() * (spec * intensity);
-
-    // Ambient last (darker red in shadows)
-    Color ambient = color * material.getAmbient() * (intensity * getAmbient());
-
-    // Combine with distance attenuation
-    double attenuation = 1.0 / (1.0 + 0.09 * distance + 0.032 * distance * distance);
-
-    // Add components in correct order for red-to-shadow gradient
-    return (diffuse + specular * getDiffuse()) * attenuation + ambient;
-}
-
-// Setters for ambient and diffuse
-void ALight::setAmbient(float amb)
-{
-    ambient = amb;
-}
-
-void ALight::setDiffuse(float diff)
-{
-    diffuse = diff;
-}
-
-// Getters for ambient and diffuse
 float ALight::getAmbient() const
 {
     return ambient;
@@ -105,4 +72,27 @@ float ALight::getAmbient() const
 float ALight::getDiffuse() const
 {
     return diffuse;
+}
+
+Color ALight::calculatePhong(const math::Point3D& intersection,
+                           const math::Vector3D& normal,
+                           const math::Vector3D& viewDir,
+                           const AMaterials& material)
+{
+    math::Vector3D lightDir = (position - intersection);
+    double distance = lightDir.length();
+    lightDir = lightDir * (1.0 / distance);
+
+    double diff = std::max(normal.dot(lightDir), 0.0);
+    Color diffuse = color * material.getDiffuse() * (diff * intensity);
+
+    math::Vector3D reflection = lightDir - normal * (2.0 * normal.dot(lightDir));
+    double spec = std::pow(std::max(viewDir.dot(reflection), 0.0), material.getShininess());
+    Color specular = color * material.getSpecular() * (spec * intensity);
+
+    Color ambient = color * material.getAmbient() * (intensity * getAmbient());
+
+    double attenuation = 1.0 / (1.0 + 0.09 * distance + 0.032 * distance * distance);
+
+    return (diffuse + specular * getDiffuse()) * attenuation + ambient;
 }

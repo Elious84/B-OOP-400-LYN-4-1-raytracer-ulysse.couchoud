@@ -28,14 +28,6 @@ class Parsing
         ~Parsing();
         int openfile();
 
-        // class Error : public std::exception {
-        //     public:
-        //         Error(std::string errorMsg);
-        //         ~Error();
-        //         virtual const char *what() const noexcept;
-        //     private:
-        //         std::string _errorMsg;
-        // };
         int parseCamera(const libconfig::Setting &camera);
         int parseMaterials(const libconfig::Setting &materials);
         int parsePrimitives(const libconfig::Setting &primitives);

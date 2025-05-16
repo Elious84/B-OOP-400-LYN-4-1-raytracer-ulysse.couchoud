@@ -13,27 +13,28 @@
 #include "Ray.hpp"
 #include "Vector3D.hpp"
 
-namespace RayTracer {
-class Cylinder : public AForms {
-public:
-    Cylinder(math::Point3D center, math::Vector3D axis, double radius, double height);
-    ~Cylinder();
+namespace RayTracer
+{
+    class Cylinder : public AForms
+    {
+        public:
+            Cylinder(math::Point3D center, math::Vector3D axis, double radius, double height);
+            ~Cylinder();
 
-    bool hits(RayTracer::Ray ray) override;
-    bool hitsVerif(RayTracer::Ray ray) override;
-    math::Vector3D getIncidence() override;
-    math::Point3D getPosition() override;
+            bool hits(RayTracer::Ray ray) override;
+            bool hitsVerif(RayTracer::Ray ray) override;
+            math::Vector3D getIncidence() override;
+            math::Point3D getPosition() override;
 
-private:
-    math::Point3D _center;   // Centre de la base du cylindre
-    math::Vector3D _axis;    // Axe du cylindre (normalisé)
-    double _radius;          // Rayon du cylindre
-    double _height;          // Hauteur du cylindre
-    math::Vector3D _normal;  // Normale au point d'intersection
+        private:
+            math::Point3D _center;
+            math::Vector3D _axis;
+            double _radius;
+            double _height;
+            math::Vector3D _normal;
 
-    // Méthodes auxiliaires
-    bool intersectCylinder(const RayTracer::Ray &ray, double &t_min, math::Vector3D &normal) const;
-};
-}// namespace RayTracer
+            bool intersectCylinder(const RayTracer::Ray &ray, double &t_min, math::Vector3D &normal) const;
+    };
+}
 
-#endif /* !CYLINDER_HPP_ */
+#endif

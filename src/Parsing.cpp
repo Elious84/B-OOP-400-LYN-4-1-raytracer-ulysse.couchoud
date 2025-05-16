@@ -20,11 +20,9 @@ AMaterials Parsing::getMaterial(std::string material) const
 {
     std::transform(material.begin(), material.end(), material.begin(),
         [](unsigned char c) { return std::tolower(c); });
-    //printf("Material: %s\n", material.c_str());
     if (_materials.find(material) != _materials.end())
         return _materials.at(material);
     else {
-        //printf("Material not found: %s\n", material.c_str());
         return AMaterials::Default();
     }
 }
@@ -32,27 +30,23 @@ AMaterials Parsing::getMaterial(std::string material) const
 int Parsing::parseCamera(const libconfig::Setting &camera)
 {
     try {
-        // Camera resolution
         int width, height;
         const libconfig::Setting &resolution = camera["resolution"];
         resolution.lookupValue("width", width);
         resolution.lookupValue("height", height);
 
-        // Camera position
         double posX, posY, posZ;
         const libconfig::Setting &position = camera["position"];
         position.lookupValue("x", posX);
         position.lookupValue("y", posY);
         position.lookupValue("z", posZ);
 
-        // Camera rotation
         double rotX, rotY, rotZ;
         const libconfig::Setting &rotation = camera["rotation"];
         rotation.lookupValue("x", rotX);
         rotation.lookupValue("y", rotY);
         rotation.lookupValue("z", rotZ);
 
-        // Camera FOV
         double fieldOfView;
         camera.lookupValue("fieldOfView", fieldOfView);
 
@@ -72,7 +66,6 @@ int Parsing::parseCamera(const libconfig::Setting &camera)
 int Parsing::parsePrimitives(const libconfig::Setting &primitives)
 {
     try {
-        // Parse Spheres
         if (primitives.exists("spheres")) {
             const libconfig::Setting &spheres = primitives["spheres"];
             for (int i = 0; i < spheres.getLength(); ++i) {
@@ -104,7 +97,6 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
             }
         }
 
-        // Parse Planes
         if (primitives.exists("planes")) {
             const libconfig::Setting &planes = primitives["planes"];
             for (int i = 0; i < planes.getLength(); i++) {
@@ -147,37 +139,31 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
             for (int i = 0; i < cylinders.getLength(); i++) {
                 const libconfig::Setting &cylinder = cylinders[i];
 
-                // Récupérer le centre
                 double centerX, centerY, centerZ;
                 const libconfig::Setting &center = cylinder["center"];
                 center.lookupValue("x", centerX);
                 center.lookupValue("y", centerY);
                 center.lookupValue("z", centerZ);
 
-                // Récupérer l'axe
                 double axisX, axisY, axisZ;
                 const libconfig::Setting &axis = cylinder["axis"];
                 axis.lookupValue("x", axisX);
                 axis.lookupValue("y", axisY);
                 axis.lookupValue("z", axisZ);
 
-                // Récupérer rayon et hauteur
                 double radius, height;
                 cylinder.lookupValue("radius", radius);
                 cylinder.lookupValue("height", height);
 
-                // Récupérer la couleur
                 int colorR, colorG, colorB;
                 const libconfig::Setting &color = cylinder["color"];
                 color.lookupValue("r", colorR);
                 color.lookupValue("g", colorG);
                 color.lookupValue("b", colorB);
 
-                // Récupérer le matériau
                 std::string material;
                 cylinder.lookupValue("material", material);
 
-                // Créer et configurer le Cylinder
                 this->_cylinders.push_back(RayTracer::Cylinder(
                     math::Point3D(centerX, centerY, centerZ),
                     math::Vector3D(axisX, axisY, axisZ), radius, height));
@@ -190,7 +176,6 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
             }
         }
 
-        // Parse Cones
         if (primitives.exists("cones")) {
             const libconfig::Setting &cones = primitives["cones"];
             for (int i = 0; i < cones.getLength(); i++) {
@@ -204,18 +189,15 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
 
                 cone.lookupValue("material", material);
 
-                // Récupérer les coordonnées du sommet
                 cone.lookupValue("apex_x", apexX);
                 cone.lookupValue("apex_y", apexY);
                 cone.lookupValue("apex_z", apexZ);
 
-                // Récupérer la direction de l'axe
                 const libconfig::Setting &axis = cone["axis"];
                 axis.lookupValue("x", axisX);
                 axis.lookupValue("y", axisY);
                 axis.lookupValue("z", axisZ);
 
-                // Récupérer l'angle et la hauteur
                 cone.lookupValue("angle", angle);
                 cone.lookupValue("height", height);
 
@@ -225,7 +207,6 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 color.lookupValue("g", colorG);
                 color.lookupValue("b", colorB);
 
-                // Créer et configurer le cône
                 this->_cones.push_back(
                     RayTracer::Cone(math::Point3D(apexX, apexY, apexZ),
                         math::Vector3D(axisX, axisY, axisZ), angle, height));

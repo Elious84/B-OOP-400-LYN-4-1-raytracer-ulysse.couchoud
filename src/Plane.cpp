@@ -23,10 +23,8 @@ bool RayTracer::Plane::hits(RayTracer::Ray ray)
     if (denom == 0)
         return false;
 
-    // Calculate vector from ray origin to point on plane
     math::Vector3D rayToPoint = _point - ray.origin;
 
-    // Calculate intersection parameter
     double discriminant = _normal.dot(rayToPoint) / denom;
 
     if (discriminant <= 0) {
@@ -44,10 +42,8 @@ bool RayTracer::Plane::hitsVerif(RayTracer::Ray ray)
     if (denom == 0)
         return false;
 
-    // Calculate vector from ray origin to point on plane
     math::Vector3D rayToPoint = _point - ray.origin;
 
-    // Calculate intersection parameter
     double intersection = _normal.dot(rayToPoint) / denom;
 
     if (intersection <= 0) {

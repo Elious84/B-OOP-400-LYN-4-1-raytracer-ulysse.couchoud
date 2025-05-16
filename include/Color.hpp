@@ -21,7 +21,7 @@
 #include <iostream>
 #include <algorithm>
 #include <cmath>
-#include "Float3D.hpp" // Include the new header
+#include "Float3D.hpp"
 
 class ColorRGB
 {
@@ -91,16 +91,14 @@ class Color
             return Color(result);
         }
 
-        // Convert float3D to Color
         Color(const float3D& f3d) {
             _color = ColorRGB(
                 rogn(f3d.r * 255.0f),
-                rogn(f3d.g * 255.0f), 
+                rogn(f3d.g * 255.0f),
                 rogn(f3d.b * 255.0f)
             );
         }
-    
-        // Multiply Color by float3D
+
         Color operator*(const float3D& f3d) const {
             ColorRGB result(
                 rogn(_color._r * f3d.r),
@@ -109,8 +107,7 @@ class Color
             );
             return Color(result);
         }
-    
-        // Convert Color to float3D
+
         float3D toFloat3D() const {
             return {
                 static_cast<float>(_color._r) / 255.0f,

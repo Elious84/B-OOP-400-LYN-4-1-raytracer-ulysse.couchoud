@@ -37,23 +37,19 @@ class ALight : public ILight {
                double intensity = 1.0);
         virtual ~ALight() = default;
 
-        // Setters
         void setPosition(const math::Point3D& pos);
         void setColor(const Color& col);
         void setIntensity(double intens);
         void setAmbient(float amb);
         void setDiffuse(float diff);
 
-        // Getters
         math::Point3D getPosition() const;
         Color getColor() const;
         double getIntensity() const;
         float getAmbient() const;
         float getDiffuse() const;
 
-        // Add the missing method
         virtual double intensity_level(math::Point3D &intersection, math::Vector3D incidence) override = 0;
-
         virtual Color calculatePhong(const math::Point3D& intersection,
                                      const math::Vector3D& normal,
                                      const math::Vector3D& viewDir,

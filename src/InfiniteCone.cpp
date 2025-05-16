@@ -14,9 +14,9 @@ RayTracer::InfiniteCone::InfiniteCone(math::Point3D apex, math::Vector3D axis,
 {
     this->_apex = apex;
     this->_axis = axis.normalize();
-    this->_angle = angle * M_PI / 180.0;// Convertir en radians
+    this->_angle = angle * M_PI / 180.0;
     this->_cosSquaredAngle = cos(this->_angle) * cos(this->_angle);
-    this->_hitPositiveCone = true;// Valeur par défaut
+    this->_hitPositiveCone = true;
 }
 
 bool RayTracer::InfiniteCone::hits(RayTracer::Ray ray)

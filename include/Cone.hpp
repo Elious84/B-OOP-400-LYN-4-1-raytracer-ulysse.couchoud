@@ -35,4 +35,4 @@ namespace RayTracer {
     };
 }
 
-#endif /* !CONE_HPP_ */
+#endif
