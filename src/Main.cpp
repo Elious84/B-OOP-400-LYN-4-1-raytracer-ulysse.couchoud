@@ -87,7 +87,7 @@ math::Vector3D traceRay(RayTracer::Ray ray, std::vector<IForms*> forms,
     }
     Color finalColor;
     if (inShadow) {
-        finalColor = Color(hitForm->getColor()._color) * 0.2;
+        finalColor = Color(hitForm->getColor()._color) * 0.1;
     } else {
         finalColor = lights[0].calculatePhong(
             closestIntersection,
