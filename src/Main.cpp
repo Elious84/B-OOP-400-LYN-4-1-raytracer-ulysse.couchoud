@@ -40,6 +40,21 @@ math::Vector3D normalize(const math::Vector3D &v) {
     return v / length;
 }
 
+math::Vector3D refract(const math::Vector3D& incident, const math::Vector3D& normal, float eta) {
+    float cosI = -incident.dot(normal);
+    float sinT2 = eta * eta * (1.0f - cosI * cosI);
+    if (sinT2 > 1.0f) {
+        return math::Vector3D(0, 0, 0); // Total internal reflection
+    }
+    float cosT = sqrt(1.0f - sinT2);
+    return incident * eta + normal * (eta * cosI - cosT);
+}
+
+float fresnel(float cosI, float etaI, float etaT) {
+    float r0 = ((etaI - etaT) / (etaI + etaT)) * ((etaI - etaT) / (etaI + etaT));
+    return r0 + (1.0f - r0) * std::pow(1.0f - cosI, 5);
+}
+
 math::Vector3D traceRay(RayTracer::Ray ray, std::vector<IForms*> forms,
                      math::Point3D cam_org, std::vector<Torch> lights,
                      int depth = 0, int maxDepth = 3) {
@@ -61,7 +76,7 @@ math::Vector3D traceRay(RayTracer::Ray ray, std::vector<IForms*> forms,
         }
     }
     if (hitForm == nullptr) {
-        return math::Vector3D(0, 0, 0);
+        return math::Vector3D(100, 120, 255); // Sky blue background
     }
     math::Vector3D normal = hitForm->getIncidence();
     normal = normal * (1.0 / normal.length());
@@ -126,6 +141,44 @@ math::Vector3D traceRay(RayTracer::Ray ray, std::vector<IForms*> forms,
             Color::rogn(blendedColor.b * 255)
         ));
     }
+
+    float transparency = hitForm->getMaterial().getTransparency();
+    if (transparency > 0 && depth < maxDepth) {
+        float refrIndex = hitForm->getMaterial().getRefractiveIndex();
+        float eta = 1.0f / refrIndex;
+        bool entering = ray.direction.dot(normal) < 0;
+        math::Vector3D adjustedNormal = entering ? normal : normal * -1.0;
+        eta = entering ? eta : refrIndex;
+        math::Vector3D refractionDir = refract(ray.direction, adjustedNormal, eta);
+        if (refractionDir.length() > 0) {
+            refractionDir = refractionDir.normalize();
+            RayTracer::Ray refractionRay(
+                closestIntersection + refractionDir * 0.001,
+                refractionDir
+            );
+            math::Vector3D refractionColor = traceRay(
+                refractionRay, forms, cam_org, lights, depth + 1, maxDepth
+            );
+            float3D refractColor = float3D(
+                refractionColor.x / 255.0f,
+                refractionColor.y / 255.0f,
+                refractionColor.z / 255.0f
+            );
+            float3D origColor = float3D(
+                finalColor._color._r / 255.0f,
+                finalColor._color._g / 255.0f,
+                finalColor._color._b / 255.0f
+            );
+            float3D blendedColor = origColor * (1.0f - transparency) +
+                                  refractColor * transparency;
+            finalColor = Color(ColorRGB(
+                Color::rogn(blendedColor.r * 255),
+                Color::rogn(blendedColor.g * 255),
+                Color::rogn(blendedColor.b * 255)
+            ));
+        }
+    }
+
     return math::Vector3D(
         finalColor._color._r,
         finalColor._color._g,

@@ -463,15 +463,18 @@ int Parsing::parseMaterials(const libconfig::Setting &materials)
             specular.lookupValue("g", specularG);
             specular.lookupValue("b", specularB);
 
-            double shininess, reflectivity;
+            double shininess, reflectivity = 0.0, transparency = 0.0, refractiveIndex = 1.0;
             mat.lookupValue("shininess", shininess);
             mat.lookupValue("reflection", reflectivity);
+            mat.lookupValue("transparency", transparency);
+            mat.lookupValue("refractive_index", refractiveIndex);
 
-            _materials[name] =
-                AMaterials(float3D(ambientR, ambientG, ambientB),
-                    float3D(diffuseR, diffuseG, diffuseB),
-                    float3D(specularR, specularG, specularB), shininess,
-                    reflectivity);
+            AMaterials material(float3D(ambientR, ambientG, ambientB),
+                                float3D(diffuseR, diffuseG, diffuseB),
+                                float3D(specularR, specularG, specularB), shininess,
+                                reflectivity, transparency, refractiveIndex);
+
+            _materials[name] = material;
         }
 
     } catch (const libconfig::SettingNotFoundException &nfex) {
