@@ -31,9 +31,10 @@ public:
     virtual double intensity_level(math::Point3D &intersection, math::Vector3D incidence) = 0;
 
     virtual Color calculatePhong(const math::Point3D& intersection,
-                               const math::Vector3D& normal,
-                               const math::Vector3D& viewDir,
-                               const AMaterials& material) = 0;
+                                const math::Vector3D& normal,
+                                const math::Vector3D& viewDir,
+                                const AMaterials& material,
+                                const Color &surfaceAlbedo) = 0;
 };
 
 #endif

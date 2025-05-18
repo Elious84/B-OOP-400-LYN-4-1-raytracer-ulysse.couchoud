@@ -28,6 +28,8 @@ class AForms : public IForms
         math::Point3D intersection;
         Color color;
         AMaterials material;
+        Texture *texture;
+        std::vector<math::Vector3D> _pixels;
     public:
         AForms();
         ~AForms() = default;
@@ -40,6 +42,8 @@ class AForms : public IForms
         void setMaterial(AMaterials material) override;
         void setColor(Color col) override;
         virtual math::Point3D getPosition() = 0;
+        void setTexture(Texture *texture) override;
+        Texture *getTexture() override;
 };
 
 #endif

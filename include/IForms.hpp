@@ -22,6 +22,7 @@
 
 #include "Ray.hpp"
 #include "AMaterials.hpp"
+#include "Texture.hpp"
 
 class IForms
 {
@@ -37,6 +38,8 @@ class IForms
         virtual AMaterials &getMaterial() = 0;
         virtual void setMaterial(AMaterials material) = 0;
         virtual math::Point3D getPosition() = 0;
+        virtual void setTexture(Texture* texture) = 0;
+        virtual Texture* getTexture() = 0;
 };
 
 #endif

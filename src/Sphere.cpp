@@ -12,6 +12,7 @@ RayTracer::Sphere::Sphere(math::Point3D center, double radius)
 {
     this->_center = center;
     this->_radius = radius;
+    this->texture = nullptr;
 }
 
 RayTracer::Sphere::~Sphere()
@@ -35,7 +36,36 @@ bool RayTracer::Sphere::hits(RayTracer::Ray ray)
         double t = (t1 > 0) ? t1 : t2;
 
         intersection = ray.origin + ray.direction * t;
-        intersection.col = getColor();
+
+        // Calculate UV coordinates for the intersection
+        math::Vector3D normal = (intersection - _center).normalize();
+        double u = 0.5 + (atan2(normal.z, normal.x) / (2 * M_PI));
+        double v = 0.5 - (asin(normal.y) / M_PI);
+
+        // Apply texture if available
+        if (texture != nullptr) {
+            u = std::clamp(u, 0.0, 1.0);
+            v = std::clamp(v, 0.0, 1.0);
+            int x = static_cast<int>(u * texture->getWidth());
+            int y = static_cast<int>(v * texture->getHeight());
+
+            if (x >= 0 && x < texture->getWidth() && y >= 0 && y < texture->getHeight()) {
+                int index = y * texture->getWidth() + x;
+                const math::Vector3D &pixelColor = this->_pixels[index];
+
+                intersection.col = Color(ColorRGB(
+                    static_cast<int>(pixelColor.x * 255),
+                    static_cast<int>(pixelColor.y * 255),
+                    static_cast<int>(pixelColor.z * 255)
+                ));
+            }
+            else {
+                 intersection.col = getColor();
+            }
+        } else {
+            intersection.col = getColor();
+        }
+
         return true;
     }
 }

@@ -46,5 +46,15 @@ void AForms::setMaterial(AMaterials material)
     this->material = material;
 }
 
+void AForms::setTexture(Texture *texture)
+{
+    this->texture = texture;
+    this->_pixels.clear();
+    if (texture)
+        this->_pixels = this->texture->getPixels();
+}
 
-
+Texture *AForms::getTexture(void)
+{
+    return this->texture;
+}

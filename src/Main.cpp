@@ -109,7 +109,8 @@ math::Vector3D traceRay(RayTracer::Ray ray, std::vector<IForms*> forms,
             closestIntersection,
             normal,
             viewDir,
-            hitForm->getMaterial()
+            hitForm->getMaterial(),
+            closestIntersection.col
         );
     }
     float reflectivity = hitForm->getMaterial().getReflectivity();
@@ -194,7 +195,7 @@ int main(int argc, char **argv)
     }
     Parsing parsing(argv[1]);
     parsing.openfile();
-
+    
     std::vector<RayTracer::Sphere> spheres = parsing.getSpheres();
     std::vector<RayTracer::Plane> planes = parsing.getPlanes();
     std::vector<RayTracer::RectangleFroms> rectangles = parsing.getRectangleFroms();

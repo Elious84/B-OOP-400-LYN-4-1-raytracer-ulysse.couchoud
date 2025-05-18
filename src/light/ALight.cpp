@@ -75,24 +75,30 @@ float ALight::getDiffuse() const
 }
 
 Color ALight::calculatePhong(const math::Point3D& intersection,
-                           const math::Vector3D& normal,
-                           const math::Vector3D& viewDir,
-                           const AMaterials& material)
+                            const math::Vector3D& normal,
+                            const math::Vector3D& viewDir,
+                            const AMaterials& material,
+                            const Color &surfaceAlbedo)
 {
     math::Vector3D lightDir = (position - intersection);
     double distance = lightDir.length();
     lightDir = lightDir * (1.0 / distance);
 
+    // Calcul de la composante diffuse avec l'albédo de surface
     double diff = std::max(normal.dot(lightDir), 0.0);
-    Color diffuse = color * material.getDiffuse() * (diff * intensity);
+    Color diffuse = surfaceAlbedo * material.getDiffuse() * (diff * intensity);
 
+    // Calcul de la composante spéculaire (non influencée par l'albédo)
     math::Vector3D reflection = lightDir - normal * (2.0 * normal.dot(lightDir));
     double spec = std::pow(std::max(viewDir.dot(reflection), 0.0), material.getShininess());
     Color specular = color * material.getSpecular() * (spec * intensity);
 
+    // Calcul de la composante ambiante (non influencée par l'albédo)
     Color ambient = color * material.getAmbient() * (intensity * getAmbient());
 
+    // Atténuation en fonction de la distance
     double attenuation = 1.0 / (1.0 + 0.09 * distance + 0.032 * distance * distance);
 
+    // Combinaison des composantes avec atténuation
     return (diffuse + specular * getDiffuse()) * attenuation + ambient;
 }

@@ -53,7 +53,8 @@ class ALight : public ILight {
         virtual Color calculatePhong(const math::Point3D& intersection,
                                      const math::Vector3D& normal,
                                      const math::Vector3D& viewDir,
-                                     const AMaterials& material) override;
+                                     const AMaterials& material,
+                                     const Color &surfaceAlbedo) override;
 };
 
 #endif

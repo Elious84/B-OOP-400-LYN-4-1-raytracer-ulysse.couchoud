@@ -29,4 +29,3 @@ namespace RayTracer {
             double _radius;
     };
 }
-

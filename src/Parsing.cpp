@@ -74,8 +74,10 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 double posX, posY, posZ, radius;
                 int colorR, colorG, colorB;
                 std::string material;
+                std::string filePathText;
 
                 sphere.lookupValue("material", material);
+                sphere.lookupValue("texture", filePathText);
 
                 sphere.lookupValue("x", posX);
                 sphere.lookupValue("y", posY);
@@ -94,6 +96,10 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 this->_spheres.back().setMaterial(this->getMaterial(material));
                 this->_spheres.back().getMaterial().setColor(
                     ColorRGB(colorR, colorG, colorB));
+                if (filePathText != "none"){
+                    Texture texture(filePathText);
+                    this->_spheres.back().setTexture(&texture);
+                }
             }
         }
 

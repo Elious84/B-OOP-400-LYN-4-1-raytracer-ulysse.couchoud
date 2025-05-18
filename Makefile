@@ -25,6 +25,7 @@ SRC = ./src/Main.cpp\
 	./src/light/ALight.cpp\
 	./src/AMaterials.cpp\
     ./src/Parsing.cpp\
+	./src/Texture.cpp\
 
 OBJ_DIR = build
 OBJ = $(SRC:./src/%.cpp=$(OBJ_DIR)/%.o)
