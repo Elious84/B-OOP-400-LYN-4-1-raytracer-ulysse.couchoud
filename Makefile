@@ -16,6 +16,7 @@ SRC = ./src/Main.cpp\
 	./src/InfiniteCone.cpp\
 	./src/TriangularPrism.cpp\
 	./src/InfiniteCylinder.cpp\
+	./src/SierpinskiPyramid.cpp\
 	./src/Camera.cpp\
 	./src/Cylinder.cpp\
 	./src/AForms.cpp\

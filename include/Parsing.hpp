@@ -20,6 +20,7 @@
 #include "InfiniteCone.hpp"
 #include "AMaterials.hpp"
 #include "TriangularPrism.hpp"
+#include "SierpinskiPyramid.hpp"
 #include <libconfig.h++>
 
 class Parsing
@@ -37,6 +38,7 @@ class Parsing
         std::size_t getWinWidth();
         RayTracer::Camera getCam() const;
         std::vector<RayTracer::Sphere> getSpheres() const;
+        std::vector<RayTracer::SierpinskiPyramid> getSierpinskiPyramids() const; // Ajouté
         std::vector<RayTracer::Plane> getPlanes() const;
         std::vector<RayTracer::RectangleFroms> getRectangleFroms() const;
         std::vector<RayTracer::Cone> getCones() const;
@@ -59,6 +61,7 @@ class Parsing
         std::vector<RayTracer::Plane> _planes;
         std::vector<RayTracer::InfiniteCone> _infiniteCones;
         std::vector<RayTracer::Cone> _cones;
+        std::vector<RayTracer::SierpinskiPyramid> _sierpinskiPyramids; // Ajouté
         std::vector<RayTracer::RectangleFroms> _rectangles;
         std::vector<RayTracer::InfiniteCylinder> _infiniteCylinders;
         std::vector<RayTracer::TriangularPrism> _triangularPrisms;

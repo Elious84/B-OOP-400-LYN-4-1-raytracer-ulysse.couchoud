@@ -96,7 +96,7 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 this->_spheres.back().setMaterial(this->getMaterial(material));
                 this->_spheres.back().getMaterial().setColor(
                     ColorRGB(colorR, colorG, colorB));
-                if (filePathText != "none"){
+                if (filePathText != "none") {
                     Texture texture(filePathText);
                     this->_spheres.back().setTexture(&texture);
                 }
@@ -350,6 +350,51 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                     ColorRGB(colorR, colorG, colorB));
             }
         }
+        if (primitives.exists("sierpinski_pyramids")) {
+            const libconfig::Setting &sierpinskiPyramids =
+                primitives["sierpinski_pyramids"];
+            for (int i = 0; i < sierpinskiPyramids.getLength(); i++) {
+                const libconfig::Setting &pyramid = sierpinskiPyramids[i];
+
+                double centerX, centerY, centerZ;
+                const libconfig::Setting &center = pyramid["center"];
+                center.lookupValue("x", centerX);
+                center.lookupValue("y", centerY);
+                center.lookupValue("z", centerZ);
+
+                double size;
+                pyramid.lookupValue("size", size);
+
+                int recursionDepth;
+                pyramid.lookupValue("recursion_depth", recursionDepth);
+
+                double rotX, rotY, rotZ;
+                const libconfig::Setting &rotation = pyramid["rotation"];
+                rotation.lookupValue("x", rotX);
+                rotation.lookupValue("y", rotY);
+                rotation.lookupValue("z", rotZ);
+
+                int colorR, colorG, colorB;
+                const libconfig::Setting &color = pyramid["color"];
+                color.lookupValue("r", colorR);
+                color.lookupValue("g", colorG);
+                color.lookupValue("b", colorB);
+
+                std::string material;
+                pyramid.lookupValue("material", material);
+
+                this->_sierpinskiPyramids.push_back(
+                    RayTracer::SierpinskiPyramid(
+                        math::Point3D(centerX, centerY, centerZ), size,
+                        recursionDepth, math::Vector3D(rotX, rotY, rotZ)));
+                this->_sierpinskiPyramids.back().setColor(
+                    Color(ColorRGB(colorR, colorG, colorB)));
+                this->_sierpinskiPyramids.back().setMaterial(
+                    this->getMaterial(material));
+                this->_sierpinskiPyramids.back().getMaterial().setColor(
+                    ColorRGB(colorR, colorG, colorB));
+            }
+        }
         if (primitives.exists("rectangles")) {
             const libconfig::Setting &rectangles = primitives["rectangles"];
             for (int i = 0; i < rectangles.getLength(); i++) {
@@ -469,16 +514,17 @@ int Parsing::parseMaterials(const libconfig::Setting &materials)
             specular.lookupValue("g", specularG);
             specular.lookupValue("b", specularB);
 
-            double shininess, reflectivity = 0.0, transparency = 0.0, refractiveIndex = 1.0;
+            double shininess, reflectivity = 0.0, transparency = 0.0,
+                              refractiveIndex = 1.0;
             mat.lookupValue("shininess", shininess);
             mat.lookupValue("reflection", reflectivity);
             mat.lookupValue("transparency", transparency);
             mat.lookupValue("refractive_index", refractiveIndex);
 
             AMaterials material(float3D(ambientR, ambientG, ambientB),
-                                float3D(diffuseR, diffuseG, diffuseB),
-                                float3D(specularR, specularG, specularB), shininess,
-                                reflectivity, transparency, refractiveIndex);
+                float3D(diffuseR, diffuseG, diffuseB),
+                float3D(specularR, specularG, specularB), shininess,
+                reflectivity, transparency, refractiveIndex);
 
             _materials[name] = material;
         }
@@ -564,6 +610,11 @@ std::vector<RayTracer::InfiniteCone> Parsing::getInfiniteCones() const
     return this->_infiniteCones;
 }
 
+std::vector<RayTracer::SierpinskiPyramid>
+Parsing::getSierpinskiPyramids() const
+{
+    return this->_sierpinskiPyramids;
+}
 std::vector<RayTracer::TriangularPrism> Parsing::getTriangularPrisms() const
 {
     return this->_triangularPrisms;
