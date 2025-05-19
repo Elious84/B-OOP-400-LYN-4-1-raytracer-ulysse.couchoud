@@ -74,7 +74,7 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
                 double posX, posY, posZ, radius;
                 int colorR, colorG, colorB;
                 std::string material;
-                std::string filePathText;
+                std::string filePathText = "none";
 
                 sphere.lookupValue("material", material);
                 sphere.lookupValue("texture", filePathText);
