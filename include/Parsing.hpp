@@ -38,7 +38,7 @@ class Parsing
         std::size_t getWinWidth();
         RayTracer::Camera getCam() const;
         std::vector<RayTracer::Sphere> getSpheres() const;
-        std::vector<RayTracer::SierpinskiPyramid> getSierpinskiPyramids() const; // Ajouté
+        std::vector<RayTracer::SierpinskiPyramid> getSierpinskiPyramids() const;
         std::vector<RayTracer::Plane> getPlanes() const;
         std::vector<RayTracer::RectangleFroms> getRectangleFroms() const;
         std::vector<RayTracer::Cone> getCones() const;
@@ -48,6 +48,16 @@ class Parsing
         std::vector<Torch> getLightPoints() const;
         std::vector<RayTracer::Cylinder> getCylinders() const;
         AMaterials getMaterial(std::string material) const;
+
+        class Error : public std::exception {
+            public:
+                Error(std::string errorMsg);
+                ~Error() noexcept = default;
+                void setError(std::string errorMsg);
+                virtual const char *what() const noexcept override;
+            private:
+                std::string _errorMsg;
+        };
 
     protected:
     private:
@@ -61,9 +71,10 @@ class Parsing
         std::vector<RayTracer::Plane> _planes;
         std::vector<RayTracer::InfiniteCone> _infiniteCones;
         std::vector<RayTracer::Cone> _cones;
-        std::vector<RayTracer::SierpinskiPyramid> _sierpinskiPyramids; // Ajouté
+        std::vector<RayTracer::SierpinskiPyramid> _sierpinskiPyramids;
         std::vector<RayTracer::RectangleFroms> _rectangles;
         std::vector<RayTracer::InfiniteCylinder> _infiniteCylinders;
         std::vector<RayTracer::TriangularPrism> _triangularPrisms;
         std::vector<Torch> _lightPoints;
+        
 };

@@ -48,7 +48,7 @@ math::Vector3D refract(const math::Vector3D &incident,
     float cosI = -incident.dot(normal);
     float sinT2 = eta * eta * (1.0f - cosI * cosI);
     if (sinT2 > 1.0f) {
-        return math::Vector3D(0, 0, 0);// Total internal reflection
+        return math::Vector3D(0, 0, 0);
     }
     float cosT = sqrt(1.0f - sinT2);
     return incident * eta + normal * (eta * cosI - cosT);
@@ -83,7 +83,7 @@ math::Vector3D traceRay(RayTracer::Ray ray, std::vector<IForms *> forms,
         }
     }
     if (hitForm == nullptr) {
-        return math::Vector3D(100, 120, 255);// Sky blue background
+        return math::Vector3D(100, 120, 255);
     }
     math::Vector3D normal = hitForm->getIncidence();
     normal = normal * (1.0 / normal.length());
@@ -174,52 +174,56 @@ int main(int argc, char **argv)
         printHelp();
         return 84;
     }
-    Parsing parsing(argv[1]);
-    parsing.openfile();
+    try {
+        Parsing parsing(argv[1]);
+        parsing.openfile();
+        std::vector<RayTracer::Sphere> spheres = parsing.getSpheres();
+        std::vector<RayTracer::Plane> planes = parsing.getPlanes();
+        std::vector<RayTracer::RectangleFroms> rectangles =
+            parsing.getRectangleFroms();
+        std::vector<RayTracer::Cone> cones = parsing.getCones();
+        std::vector<RayTracer::SierpinskiPyramid> sierpinskiPyramids = parsing.getSierpinskiPyramids();
+        std::vector<Torch> points = parsing.getLightPoints();
+        std::vector<RayTracer::InfiniteCylinder> infiniteCylinders =
+            parsing.getInfiniteCylinders();
+        std::vector<RayTracer::Cylinder> cylinders = parsing.getCylinders();
+        std::vector<RayTracer::InfiniteCone> infiniteCones =
+            parsing.getInfiniteCones();
+        std::vector<RayTracer::TriangularPrism> triangularPrisms =
+            parsing.getTriangularPrisms();
 
-    std::vector<RayTracer::Sphere> spheres = parsing.getSpheres();
-    std::vector<RayTracer::Plane> planes = parsing.getPlanes();
-    std::vector<RayTracer::RectangleFroms> rectangles =
-        parsing.getRectangleFroms();
-    std::vector<RayTracer::Cone> cones = parsing.getCones();
-    std::vector<RayTracer::SierpinskiPyramid> sierpinskiPyramids = parsing.getSierpinskiPyramids();
-    std::vector<Torch> points = parsing.getLightPoints();
-    std::vector<RayTracer::InfiniteCylinder> infiniteCylinders =
-        parsing.getInfiniteCylinders();
-    std::vector<RayTracer::Cylinder> cylinders = parsing.getCylinders();
-    std::vector<RayTracer::InfiniteCone> infiniteCones =
-        parsing.getInfiniteCones();
-    std::vector<RayTracer::TriangularPrism> triangularPrisms =
-        parsing.getTriangularPrisms();
+        std::vector<IForms *> allForms;
+        for (auto &sphere : spheres)
+            allForms.push_back(&sphere);
+        for (auto &plane : planes)
+            allForms.push_back(&plane);
+        for (auto &rectangle : rectangles)
+            allForms.push_back(&rectangle);
+        for (auto &cone : cones)
+            allForms.push_back(&cone);
+        for (auto &cylinder : infiniteCylinders)
+            allForms.push_back(&cylinder);
+        for (auto &prism : triangularPrisms)
+            allForms.push_back(&prism);
+        for (auto& pyramid : sierpinskiPyramids) allForms.push_back(&pyramid);
 
-    std::vector<IForms *> allForms;
-    for (auto &sphere : spheres)
-        allForms.push_back(&sphere);
-    for (auto &plane : planes)
-        allForms.push_back(&plane);
-    for (auto &rectangle : rectangles)
-        allForms.push_back(&rectangle);
-    for (auto &cone : cones)
-        allForms.push_back(&cone);
-    for (auto &cylinder : infiniteCylinders)
-        allForms.push_back(&cylinder);
-    for (auto &prism : triangularPrisms)
-        allForms.push_back(&prism);
-    for (auto& pyramid : sierpinskiPyramids) allForms.push_back(&pyramid);
+        std::cout << "P3\n"
+                << parsing.getWinWidth() << " " << parsing.getWinHeight()
+                << "\n255\n";
+        for (size_t y = 0; y < parsing.getWinHeight(); y++) {
+            for (size_t x = 0; x < parsing.getWinWidth(); x++) {
+                double u = double(x) / parsing.getWinWidth();
+                double v = double(y) / parsing.getWinHeight();
+                RayTracer::Ray ray = parsing.getCam().ray(u, v);
+                math::Vector3D color =
+                    traceRay(ray, allForms, parsing.getCam().origin, points);
 
-    std::cout << "P3\n"
-              << parsing.getWinWidth() << " " << parsing.getWinHeight()
-              << "\n255\n";
-    for (size_t y = 0; y < parsing.getWinHeight(); y++) {
-        for (size_t x = 0; x < parsing.getWinWidth(); x++) {
-            double u = double(x) / parsing.getWinWidth();
-            double v = double(y) / parsing.getWinHeight();
-            RayTracer::Ray ray = parsing.getCam().ray(u, v);
-            math::Vector3D color =
-                traceRay(ray, allForms, parsing.getCam().origin, points);
-
-            write_color(color);
+                write_color(color);
+            }
         }
+    } catch(const std::exception &e) {
+        std::cerr << e.what() << std::endl;
+        return 84;
     }
     return 0;
 }

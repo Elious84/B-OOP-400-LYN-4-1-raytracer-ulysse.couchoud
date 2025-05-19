@@ -18,6 +18,16 @@ class Texture {
         int getHeight() const;
         const std::vector<math::Vector3D> getPixels() const;
 
+        class Error : public std::exception {
+            public:
+                Error(std::string errorMsg);
+                ~Error() noexcept = default;
+                void setError(std::string errorMsg);
+                virtual const char *what() const noexcept override;
+            private:
+                std::string _errorMsg;
+        };
+
     protected:
     private:
         int _width = 0;

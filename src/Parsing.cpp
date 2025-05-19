@@ -58,7 +58,7 @@ int Parsing::parseCamera(const libconfig::Setting &camera)
         _winWidth = width;
 
     } catch (const libconfig::SettingNotFoundException &nfex) {
-        std::cerr << "No 'camera' setting in configuration file." << std::endl;
+        throw Parsing::Error("No 'camera' setting in configuration file.");
     }
     return 0;
 }
@@ -441,8 +441,7 @@ int Parsing::parsePrimitives(const libconfig::Setting &primitives)
         }
 
     } catch (const libconfig::SettingNotFoundException &nfex) {
-        std::cerr << "Error in 'primitives' setting in configuration file: "
-                  << nfex.what() << std::endl;
+        throw Parsing::Error("Error in 'primitives' setting in configuration file");
     }
     return 0;
 }
@@ -480,8 +479,7 @@ int Parsing::parseLights(const libconfig::Setting &lights)
         }
 
     } catch (const libconfig::SettingNotFoundException &nfex) {
-        std::cerr << "Lights setting invalid in configuration file."
-                  << std::endl;
+        throw Parsing::Error("Lights setting invalid in configuration file.");
     }
     return 0;
 }
@@ -530,8 +528,7 @@ int Parsing::parseMaterials(const libconfig::Setting &materials)
         }
 
     } catch (const libconfig::SettingNotFoundException &nfex) {
-        std::cerr << "Materials setting invalid in configuration file."
-                  << std::endl;
+        throw Parsing::Error("Materials setting invalid in configuration file.");
     }
     return 0;
 }
@@ -543,9 +540,7 @@ int Parsing::openfile()
     try {
         cfg.readFile(_filename.c_str());
     } catch (const libconfig::ParseException &pex) {
-        std::cerr << "Parse error at " << pex.getFile() << ":" << pex.getLine()
-                  << " - " << pex.getError() << std::endl;
-        return EXIT_FAILURE;
+        throw Parsing::Error("Parsing error : invalid file");
     }
 
     this->parseCamera(cfg.lookup("camera"));
@@ -618,4 +613,12 @@ Parsing::getSierpinskiPyramids() const
 std::vector<RayTracer::TriangularPrism> Parsing::getTriangularPrisms() const
 {
     return this->_triangularPrisms;
+}
+
+Parsing::Error::Error(std::string errorMsg) : _errorMsg(errorMsg) 
+{
+}
+
+const char *Parsing::Error::what() const noexcept {
+    return _errorMsg.c_str();
 }
